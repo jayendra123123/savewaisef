@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "SaveWise AI",
+    "slug": "savewise-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.savewise.app"
+    },
+    "android": {
+      "package": "com.savewise.app"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "61da3e00-d154-4120-90e7-4ad16d8755dd"
+      }
+    },
+    "owner": "jayendramalla26"
+  }
+}
