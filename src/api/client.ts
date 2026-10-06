@@ -2,6 +2,8 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 
+export const CLOUD_BACKEND_URL = 'https://savewise-ai.onrender.com/api';
+
 // Automatically detect remote backend or local Wi-Fi host for Expo Go on physical phones
 const getBaseUrl = (): string => {
   if (process.env.EXPO_PUBLIC_API_URL && process.env.EXPO_PUBLIC_API_URL.trim()) {
@@ -20,12 +22,21 @@ const getBaseUrl = (): string => {
     }
   }
 
-  // Fallback to computer's local Wi-Fi IP
-  return 'http://192.168.29.94:5000/api';
+  // Standalone APK and default worldwide production URL
+  return CLOUD_BACKEND_URL;
 };
 
 export const API_BASE_URL = getBaseUrl();
 console.log('[API Client] Connected to backend at:', API_BASE_URL);
+
+// Warm up sleeping cloud servers (Render free tier) in the background immediately
+export const warmUpCloudBackend = () => {
+  axios.get(`${API_BASE_URL}/health`, { timeout: 15000 }).catch(() => {
+    // Silent catch, purely for background server wake-up
+  });
+};
+
+warmUpCloudBackend();
 
 // In-Memory Token Cache to prevent async read latency / empty reads
 let inMemoryAccessToken: string | null = null;
@@ -93,7 +104,7 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json'
   },
-  timeout: 15000
+  timeout: 60000 // 60 seconds to accommodate cloud cold starts (e.g., Render free tier)
 });
 
 // Request Interceptor: Attach Access Token
@@ -113,7 +124,7 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Handle Token Expiration & Silent Refresh
+// Response Interceptor: Handle Token Expiration, Silent Refresh, and Network Diagnostics
 apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -163,6 +174,20 @@ apiClient.interceptors.response.use(
         console.warn('Session refresh failed. Clearing tokens.');
         await clearAuthTokens();
         return Promise.reject(refreshErr);
+      }
+    }
+
+    // Enhance Network / Timeout Errors for better user feedback
+    if (!error.response) {
+      const isRender = API_BASE_URL.includes('onrender.com');
+      if (isRender) {
+        if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+          error.message = 'Cloud server was sleeping and took too long to wake up. Please tap again.';
+        } else {
+          error.message = 'Unable to reach cloud server. Please check internet connection and try again.';
+        }
+      } else {
+        error.message = `Cannot reach backend at ${API_BASE_URL}. Ensure PC backend is running and phone is on the same Wi-Fi.`;
       }
     }
 
