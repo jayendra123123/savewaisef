@@ -14,7 +14,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://savewise-ai.onrender.com/api"
+        "EXPO_PUBLIC_API_URL": "https://savewise-ai.onrender.com/api",
+        "EAS_SKIP_AUTO_FINGERPRINT": "1"
       }
     },
     "production": {
@@ -22,7 +23,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://savewise-ai.onrender.com/api"
+        "EXPO_PUBLIC_API_URL": "https://savewise-ai.onrender.com/api",
+        "EAS_SKIP_AUTO_FINGERPRINT": "1"
       }
     }
   },
