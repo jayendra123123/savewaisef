@@ -54,7 +54,7 @@ export const MonthSelectorBar: React.FC<MonthSelectorBarProps> = ({
             activeOpacity={0.7}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
-            <Ionicons name="chevron-back" size={18} color={Colors.textPrimary} />
+            <Ionicons name="chevron-back" size={20} color={Colors.textPrimary} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -67,13 +67,13 @@ export const MonthSelectorBar: React.FC<MonthSelectorBarProps> = ({
           >
             <Ionicons
               name="calendar-outline"
-              size={15}
+              size={18}
               color={!isCurrentMonth ? Colors.blue.light : Colors.purple.light}
             />
             <Text style={styles.monthTitleText}>
               {isAllTime ? 'All Time' : monthLabel}
             </Text>
-            <Ionicons name="chevron-down" size={13} color="#94A3B8" />
+            <Ionicons name="chevron-down" size={15} color="#94A3B8" />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -93,7 +93,7 @@ export const MonthSelectorBar: React.FC<MonthSelectorBarProps> = ({
           >
             <Ionicons
               name="chevron-forward"
-              size={18}
+              size={20}
               color={hasFutureMonth ? Colors.textPrimary : '#475569'}
             />
           </TouchableOpacity>
@@ -139,13 +139,18 @@ export const MonthSelectorBar: React.FC<MonthSelectorBarProps> = ({
 
 const styles = StyleSheet.create({
   barContainer: {
-    backgroundColor: '#0F1628',
-    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    marginBottom: 14
+    borderColor: '#E2E8F0',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    marginBottom: 16,
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 3
   },
   navRow: {
     flexDirection: 'row',
@@ -155,58 +160,60 @@ const styles = StyleSheet.create({
   monthNavGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6
+    gap: 8
   },
   monthNavBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center'
   },
   monthNavBtnDisabled: {
-    opacity: 0.3
+    opacity: 0.35
   },
   monthTitleBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    backgroundColor: 'rgba(139, 92, 246, 0.12)',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.28)'
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    backgroundColor: '#FAF5FF',
+    borderRadius: 14,
+    borderWidth: 1.2,
+    borderColor: '#E9D5FF'
   },
   monthTitleBoxPast: {
-    backgroundColor: 'rgba(59, 130, 246, 0.12)',
-    borderColor: 'rgba(59, 130, 246, 0.28)'
+    backgroundColor: '#EFF6FF',
+    borderColor: '#DBEAFE'
   },
   monthTitleText: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
-    color: Colors.textPrimary
+    color: '#0F172A'
   },
   allTimeBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 12,
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)'
+    borderColor: '#E2E8F0'
   },
   allTimeBtnActive: {
-    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+    backgroundColor: '#FAF5FF',
     borderColor: Colors.purple.primary
   },
   allTimeBtnText: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '600',
-    color: Colors.textSecondary
+    color: '#64748B'
   },
   allTimeBtnTextActive: {
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     fontWeight: '700'
   }
 });

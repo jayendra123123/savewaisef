@@ -81,7 +81,7 @@ export const OnboardingScreen = () => {
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.stepBadge}>
-              <Ionicons name="sparkles" size={12} color={Colors.purple.primary} />
+              <Ionicons name="sparkles" size={13} color={Colors.purple.primary} />
               <Text style={styles.stepText}>FINANCIAL SETUP • STEP 1 OF 1</Text>
             </View>
             <Text style={styles.title}>
@@ -141,7 +141,7 @@ export const OnboardingScreen = () => {
 
           {error ? (
             <View style={styles.errorBanner}>
-              <Ionicons name="alert-circle" size={16} color={Colors.statusOverBudget} />
+              <Ionicons name="alert-circle" size={18} color={Colors.statusOverBudget} />
               <View style={styles.errorBannerTextCol}>
                 <Text style={styles.errorBannerText}>{error}</Text>
                 {error.toLowerCase().includes('token') ||
@@ -165,7 +165,7 @@ export const OnboardingScreen = () => {
           <Card variant="purple" style={styles.previewCard}>
             <View style={styles.previewHeader}>
               <View style={styles.calcIconBox}>
-                <Ionicons name="calculator-outline" size={18} color={Colors.purple.primary} />
+                <Ionicons name="calculator-outline" size={20} color={Colors.purple.primary} />
               </View>
               <Text style={styles.previewTitle}>Live Budget Breakdown</Text>
             </View>
@@ -199,7 +199,7 @@ export const OnboardingScreen = () => {
 
           {/* Philosophy Note */}
           <View style={styles.philosophyContainer}>
-            <Ionicons name="shield-checkmark" size={16} color={Colors.purple.primary} />
+            <Ionicons name="shield-checkmark" size={18} color={Colors.purple.primary} />
             <Text style={styles.philosophyText}>
               Income → Save First → Control Spending → Reach Goals
             </Text>
@@ -218,7 +218,7 @@ export const OnboardingScreen = () => {
             onPress={logout}
             activeOpacity={0.7}
           >
-            <Ionicons name="log-out-outline" size={15} color={Colors.textMuted} />
+            <Ionicons name="log-out-outline" size={17} color={Colors.textMuted} />
             <Text style={styles.switchAccountText}>Sign out or switch account</Text>
           </TouchableOpacity>
         </ScrollView>
@@ -241,45 +241,45 @@ const styles = StyleSheet.create({
     flexGrow: 1
   },
   header: {
-    marginBottom: 20
+    marginBottom: 24
   },
   stepBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     backgroundColor: Colors.purpleMuted,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 10,
     alignSelf: 'flex-start',
-    marginBottom: 10
+    marginBottom: 12
   },
   stepText: {
     color: Colors.purple.primary,
-    fontSize: 10,
+    fontSize: 11.5,
     fontWeight: '800',
     letterSpacing: 0.5
   },
   title: {
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   subtitle: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textSecondary,
-    marginTop: 4,
-    lineHeight: 18
+    marginTop: 6,
+    lineHeight: 21
   },
   currencySection: {
-    marginVertical: 8
+    marginVertical: 10
   },
   label: {
     color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '600',
-    marginBottom: 8
+    fontSize: 14.5,
+    fontWeight: '700',
+    marginBottom: 10
   },
   currencyRow: {
     flexDirection: 'row',
@@ -287,122 +287,124 @@ const styles = StyleSheet.create({
   },
   currencyPill: {
     flex: 1,
-    height: 42,
-    borderRadius: 10,
-    backgroundColor: Colors.surfaceElevated,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: Colors.surfaceBorder
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0'
   },
   currencyPillActive: {
-    backgroundColor: Colors.purpleMuted,
-    borderColor: Colors.purple.border
+    backgroundColor: '#FAF5FF',
+    borderColor: Colors.purple.primary
   },
   currencyPillText: {
-    color: Colors.textSecondary,
-    fontSize: 16,
+    color: '#475569',
+    fontSize: 18,
     fontWeight: '600'
   },
   currencyPillTextActive: {
-    color: Colors.purpleLight,
+    color: Colors.purple.primary,
     fontWeight: '800'
   },
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    padding: 12,
-    borderRadius: 10,
-    marginVertical: 10,
+    gap: 10,
+    backgroundColor: '#FEF2F2',
+    padding: 14,
+    borderRadius: 14,
+    marginVertical: 12,
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)'
+    borderColor: '#FECACA'
   },
   errorBannerText: {
-    color: Colors.statusOverBudget,
-    fontSize: 12,
+    color: '#DC2626',
+    fontSize: 13.5,
+    fontWeight: '500',
     flex: 1
   },
   previewCard: {
-    marginVertical: 14,
-    padding: 18
+    marginVertical: 16,
+    padding: 22
   },
   previewHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginBottom: 14
+    gap: 10,
+    marginBottom: 16
   },
   calcIconBox: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
     backgroundColor: Colors.purpleMuted,
     alignItems: 'center',
     justifyContent: 'center'
   },
   previewTitle: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 17,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   previewRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginVertical: 4
+    marginVertical: 6
   },
   previewLabel: {
     color: Colors.textSecondary,
-    fontSize: 13
+    fontSize: 14.5
   },
   previewValue: {
     color: Colors.textPrimary,
-    fontSize: 14,
-    fontWeight: '600'
+    fontSize: 15.5,
+    fontWeight: '700'
   },
   divider: {
     height: 1,
     backgroundColor: Colors.surfaceBorder,
-    marginVertical: 12
+    marginVertical: 14
   },
   budgetHeroRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 8
+    gap: 10
   },
   budgetHeroLabel: {
     color: Colors.textPrimary,
-    fontSize: 13,
+    fontSize: 15.5,
     fontWeight: '700'
   },
   budgetHeroSub: {
     color: Colors.textMuted,
-    fontSize: 11,
-    marginTop: 1
+    fontSize: 12.5,
+    marginTop: 2
   },
   budgetHeroValue: {
-    fontSize: 22,
+    fontSize: 26,
     fontWeight: '800',
-    color: Colors.greenLight
+    color: Colors.green.primary
   },
   philosophyContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    marginVertical: 12
+    marginVertical: 14
   },
   philosophyText: {
     color: Colors.textMuted,
-    fontSize: 11,
-    fontWeight: '500'
+    fontSize: 13,
+    fontWeight: '600'
   },
   finishBtn: {
-    marginTop: 6,
-    marginBottom: 12
+    marginTop: 8,
+    marginBottom: 14,
+    height: 52
   },
   errorBannerTextCol: {
     flex: 1
@@ -412,20 +414,20 @@ const styles = StyleSheet.create({
   },
   reLoginBtnText: {
     color: Colors.purple.light,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700'
   },
   switchAccountBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 12,
-    marginBottom: 16
+    gap: 8,
+    paddingVertical: 14,
+    marginBottom: 18
   },
   switchAccountText: {
     color: Colors.textMuted,
-    fontSize: 13,
-    fontWeight: '500'
+    fontSize: 14,
+    fontWeight: '600'
   }
 });

@@ -79,6 +79,11 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
     fetchExpenses();
   }, [fetchExpenses]);
 
+  // Whenever the active month changes, reset all-time view so the selected month is shown
+  useEffect(() => {
+    setIsAllTime(false);
+  }, [activeMonth]);
+
   useEffect(() => {
     const unsubscribe = nav.addListener('focus', () => {
       fetchExpenses();
@@ -239,7 +244,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
           onPress={() => openAddModal()}
           activeOpacity={0.8}
         >
-          <Ionicons name="add" size={17} color="#FFFFFF" />
+          <Ionicons name="add" size={18} color="#FFFFFF" />
           <Text style={styles.addPillText}>Add Expense</Text>
         </TouchableOpacity>
       </View>
@@ -254,7 +259,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
 
       {/* Search Input */}
       <View style={styles.searchContainer}>
-        <Ionicons name="search" size={18} color={Colors.textMuted} style={styles.searchIcon} />
+        <Ionicons name="search" size={20} color={Colors.textMuted} style={styles.searchIcon} />
         <TextInput
           placeholder="Search expenses, notes..."
           placeholderTextColor={Colors.textMuted}
@@ -264,7 +269,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
         />
         {search ? (
           <TouchableOpacity onPress={() => setSearch('')} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-            <Ionicons name="close-circle" size={18} color={Colors.textMuted} />
+            <Ionicons name="close-circle" size={20} color={Colors.textMuted} />
           </TouchableOpacity>
         ) : null}
       </View>
@@ -323,7 +328,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
                 onPress={() => openEditModal(item)}
                 activeOpacity={0.7}
               >
-                <CategoryIcon category={item.category} size={18} />
+                <CategoryIcon category={item.category} size={22} />
                 <View style={styles.itemInfo}>
                   <Text style={styles.itemDesc} numberOfLines={1}>
                     {item.description}
@@ -346,7 +351,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
                     style={styles.deleteIconBtn}
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
-                    <Ionicons name="trash-outline" size={16} color={Colors.statusOverBudget} />
+                    <Ionicons name="trash-outline" size={19} color={Colors.statusOverBudget} />
                   </TouchableOpacity>
                 </View>
               </TouchableOpacity>
@@ -355,7 +360,7 @@ export const ExpensesListScreen = ({ route, navigation }: any) => {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <View style={styles.emptyIconBox}>
-                <Ionicons name="receipt-outline" size={36} color={Colors.purple.light} />
+                <Ionicons name="receipt-outline" size={40} color={Colors.purple.light} />
               </View>
               <Text style={styles.emptyTitle}>
                 {isAllTime ? 'No expenses found' : `No expenses in ${monthLabel}`}
@@ -556,7 +561,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingBottom: 10
+    paddingBottom: 12
   },
   headerLeft: {
     flexDirection: 'row',
@@ -564,32 +569,32 @@ const styles = StyleSheet.create({
     gap: 10
   },
   title: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.3
   },
   totalBadge: {
     backgroundColor: Colors.blue.muted,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+    borderWidth: 1.2,
     borderColor: Colors.blue.border
   },
   totalBadgeText: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: '700',
     color: Colors.blue.light
   },
   addPillBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 6,
     backgroundColor: Colors.purple.primary,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 22,
     shadowColor: Colors.purple.primary,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.3,
@@ -598,38 +603,38 @@ const styles = StyleSheet.create({
   },
   addPillText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700'
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.surface,
-    borderRadius: 14,
-    borderWidth: 1,
+    borderRadius: 16,
+    borderWidth: 1.2,
     borderColor: Colors.surfaceBorder,
     marginHorizontal: 16,
-    marginVertical: 6,
-    paddingHorizontal: 12,
-    height: 44
+    marginVertical: 8,
+    paddingHorizontal: 14,
+    height: 50
   },
   searchIcon: {
-    marginRight: 8
+    marginRight: 10
   },
   searchInput: {
     flex: 1,
     color: Colors.textPrimary,
-    fontSize: 14
+    fontSize: 15.5
   },
   filterRow: {
-    marginVertical: 6
+    marginVertical: 8
   },
   categoryChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 14,
     backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
+    borderWidth: 1.2,
     borderColor: Colors.surfaceBorder,
     marginRight: 8
   },
@@ -638,7 +643,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.purple.border
   },
   categoryChipText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textSecondary,
     fontWeight: '600'
   },
@@ -656,9 +661,9 @@ const styles = StyleSheet.create({
     paddingTop: 4
   },
   itemCard: {
-    padding: 14,
-    marginVertical: 4,
-    borderRadius: 16
+    padding: 16,
+    marginVertical: 5,
+    borderRadius: 18
   },
   itemInner: {
     flexDirection: 'row',
@@ -669,17 +674,17 @@ const styles = StyleSheet.create({
     marginLeft: 12
   },
   itemDesc: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   itemSub: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
     marginTop: 2
   },
   itemNote: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 2
@@ -687,15 +692,15 @@ const styles = StyleSheet.create({
   itemRight: {
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 40
+    height: 42
   },
   itemAmount: {
-    fontSize: 15,
+    fontSize: 16.5,
     fontWeight: '800',
     color: Colors.textPrimary
   },
   deleteIconBtn: {
-    padding: 2
+    padding: 4
   },
   emptyContainer: {
     alignItems: 'center',
@@ -704,34 +709,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32
   },
   emptyIconBox: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     backgroundColor: Colors.purple.muted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12
+    marginBottom: 14
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   emptySub: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textMuted,
     textAlign: 'center',
-    marginTop: 6
+    marginTop: 8,
+    lineHeight: 22
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'flex-end'
   },
   modalContainer: {
-    backgroundColor: Colors.surface,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
     padding: 24,
     borderWidth: 1,
     borderColor: Colors.surfaceBorder,
@@ -741,32 +747,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16
+    marginBottom: 18
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
     color: Colors.textPrimary
   },
   inputLabel: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '500',
-    marginTop: 8,
-    marginBottom: 6
+    color: '#1E293B',
+    fontSize: 14.5,
+    fontWeight: '700',
+    marginTop: 10,
+    marginBottom: 8
   },
   categorySelectGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
-    marginBottom: 8
+    gap: 8,
+    marginBottom: 12
   },
   catSelectPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1.2,
     borderColor: Colors.surfaceBorder
   },
   catSelectPillActive: {
@@ -774,26 +780,27 @@ const styles = StyleSheet.create({
     borderColor: Colors.purple.border
   },
   catSelectText: {
-    fontSize: 12,
-    color: Colors.textSecondary
+    fontSize: 13,
+    color: Colors.textSecondary,
+    fontWeight: '600'
   },
   catSelectTextActive: {
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     fontWeight: '700'
   },
   dateChipsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: -4,
-    marginBottom: 8
+    gap: 10,
+    marginTop: -2,
+    marginBottom: 10
   },
   dateChip: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
-    backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1.2,
     borderColor: Colors.surfaceBorder
   },
   dateChipActive: {
@@ -801,12 +808,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.purple.border
   },
   dateChipText: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textSecondary,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   dateChipTextActive: {
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     fontWeight: '700'
   }
 });

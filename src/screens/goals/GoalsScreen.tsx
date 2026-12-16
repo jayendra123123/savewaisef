@@ -202,7 +202,7 @@ export const GoalsScreen = ({ navigation }: any) => {
               <Card variant="blue" style={styles.heroCard}>
                 <View style={styles.heroTop}>
                   <View style={styles.heroBadge}>
-                    <Ionicons name="trophy" size={14} color={Colors.blue.primary} />
+                    <Ionicons name="trophy" size={16} color={Colors.blue.primary} />
                     <Text style={styles.heroBadgeText}>PORTFOLIO PROGRESS</Text>
                   </View>
                   <Text style={styles.heroPercentText}>{overallGoalPct}%</Text>
@@ -221,7 +221,7 @@ export const GoalsScreen = ({ navigation }: any) => {
 
                 <ProgressBar
                   percentage={overallGoalPct}
-                  height={7}
+                  height={10}
                   color={Colors.blue.primary}
                   style={{ marginTop: 12 }}
                 />
@@ -232,7 +232,7 @@ export const GoalsScreen = ({ navigation }: any) => {
                   </Text>
                 </View>
               </Card>
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => {
             const isDone = item.metrics.isCompleted;
@@ -243,7 +243,7 @@ export const GoalsScreen = ({ navigation }: any) => {
                     <View style={[styles.iconBox, isDone && styles.iconBoxCompleted]}>
                       <Ionicons
                         name={getCategoryIcon(item.category)}
-                        size={18}
+                        size={22}
                         color={isDone ? Colors.green.primary : Colors.blue.primary}
                       />
                     </View>
@@ -255,7 +255,7 @@ export const GoalsScreen = ({ navigation }: any) => {
 
                   {isDone ? (
                     <View style={styles.completedBadge}>
-                      <Ionicons name="checkmark-circle" size={13} color={Colors.green.primary} />
+                      <Ionicons name="checkmark-circle" size={15} color={Colors.green.primary} />
                       <Text style={styles.completedBadgeText}>COMPLETED</Text>
                     </View>
                   ) : (
@@ -264,7 +264,7 @@ export const GoalsScreen = ({ navigation }: any) => {
                       style={styles.trashBtn}
                       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                     >
-                      <Ionicons name="trash-outline" size={17} color={Colors.textMuted} />
+                      <Ionicons name="trash-outline" size={20} color={Colors.textMuted} />
                     </TouchableOpacity>
                   )}
                 </View>
@@ -298,7 +298,7 @@ export const GoalsScreen = ({ navigation }: any) => {
                 {/* Timeline estimate */}
                 {!isDone && item.monthlyContribution > 0 && (
                   <View style={styles.timelineBox}>
-                    <Ionicons name="time-outline" size={14} color={Colors.purpleLight} />
+                    <Ionicons name="time-outline" size={16} color={Colors.purpleLight} />
                     <Text style={styles.timelineText}>
                       At {formatCurrency(item.monthlyContribution, currency)}/mo:{' '}
                       <Text style={{ color: Colors.purpleLight, fontWeight: '700' }}>
@@ -322,7 +322,7 @@ export const GoalsScreen = ({ navigation }: any) => {
                     }}
                     activeOpacity={0.8}
                   >
-                    <Ionicons name="add-circle" size={16} color={Colors.green.primary} />
+                    <Ionicons name="add-circle" size={18} color={Colors.green.primary} />
                     <Text style={styles.depositBtnText}>Add Contribution</Text>
                   </TouchableOpacity>
                 )}
@@ -487,32 +487,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingBottom: 14
   },
   title: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textMuted,
     marginTop: 2
   },
   addPillBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
     backgroundColor: Colors.blue.primary,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 22
   },
   addPillText: {
     color: '#FFFFFF',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700'
   },
   centerContainer: {
@@ -523,40 +523,41 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: Colors.textSecondary,
-    fontSize: 13,
+    fontSize: 13.5,
     marginTop: 12
   },
   listContent: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingTop: 4
   },
   heroCard: {
-    padding: 18,
-    marginBottom: 16
+    padding: 22,
+    marginBottom: 16,
+    borderRadius: 24
   },
   heroTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14
+    marginBottom: 16
   },
   heroBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     backgroundColor: Colors.blueMuted,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10
   },
   heroBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: Colors.blue.primary,
     letterSpacing: 0.5
   },
   heroPercentText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '800',
     color: Colors.blueLight
   },
@@ -566,49 +567,50 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end'
   },
   heroLabel: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textMuted,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   heroValue: {
-    fontSize: 22,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
-    marginTop: 2
+    marginTop: 3
   },
   heroTargetValue: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
     color: Colors.textSecondary,
-    marginTop: 2
+    marginTop: 3
   },
   heroFooter: {
-    marginTop: 10
+    marginTop: 12
   },
   heroCountText: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textMuted
   },
   goalCard: {
-    padding: 16,
-    marginBottom: 12
+    padding: 18,
+    marginBottom: 14,
+    borderRadius: 20
   },
   goalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10
+    marginBottom: 12
   },
   goalTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     flex: 1
   },
   iconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     backgroundColor: Colors.blueMuted,
     alignItems: 'center',
     justifyContent: 'center'
@@ -617,29 +619,29 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryMuted
   },
   goalTitle: {
-    fontSize: 15,
+    fontSize: 16.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   goalCat: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   completedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)'
+    gap: 6,
+    backgroundColor: Colors.green.muted,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+    borderWidth: 1.2,
+    borderColor: Colors.green.border
   },
   completedBadgeText: {
     color: Colors.green.primary,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 0.5
   },
@@ -649,16 +651,16 @@ const styles = StyleSheet.create({
   amountRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 6,
-    marginTop: 4
+    gap: 8,
+    marginTop: 6
   },
   currentAmount: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
     color: Colors.textPrimary
   },
   targetAmount: {
-    fontSize: 12,
+    fontSize: 14,
     color: Colors.textMuted
   },
   metaRow: {
@@ -666,21 +668,23 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between'
   },
   metaText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textSecondary
   },
   timelineBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: Colors.surfaceElevated,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    borderRadius: 8,
-    marginTop: 10
+    gap: 8,
+    backgroundColor: '#F8FAFC',
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 10,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: Colors.surfaceBorder
   },
   timelineText: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textSecondary,
     flex: 1
   },
@@ -688,111 +692,111 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    backgroundColor: Colors.primaryMuted,
-    borderRadius: 10,
-    paddingVertical: 9,
-    marginTop: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)'
+    gap: 8,
+    backgroundColor: Colors.green.muted,
+    borderRadius: 12,
+    paddingVertical: 11,
+    marginTop: 14,
+    borderWidth: 1.2,
+    borderColor: Colors.green.border
   },
   depositBtnText: {
     color: Colors.green.primary,
-    fontSize: 13,
+    fontSize: 14.5,
     fontWeight: '700'
   },
   emptyCard: {
-    padding: 28,
+    padding: 30,
     alignItems: 'center',
-    marginTop: 12
+    marginTop: 14
   },
   emptyIconBox: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     backgroundColor: Colors.blueMuted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14
+    marginBottom: 16
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   emptySub: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textMuted,
     textAlign: 'center',
-    marginTop: 6,
-    lineHeight: 18
+    marginTop: 8,
+    lineHeight: 22
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'flex-end'
   },
   modalContainer: {
-    backgroundColor: Colors.surface,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
     padding: 24,
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
   sheetHandle: {
-    width: 36,
-    height: 4,
-    borderRadius: 2,
+    width: 40,
+    height: 5,
+    borderRadius: 2.5,
     backgroundColor: Colors.surfaceBorder,
     alignSelf: 'center',
-    marginBottom: 16
+    marginBottom: 18
   },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 16
+    marginBottom: 18
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
     color: Colors.textPrimary
   },
   modalSubtitle: {
-    fontSize: 12,
+    fontSize: 14,
     color: Colors.textMuted,
-    marginTop: 2
+    marginTop: 3
   },
   closeBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: Colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center'
   },
   inputLabel: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '600',
-    marginBottom: 8
+    color: '#1E293B',
+    fontSize: 14.5,
+    fontWeight: '700',
+    marginBottom: 10
   },
   catGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 14
+    gap: 10,
+    marginBottom: 18
   },
   catPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 11,
-    paddingVertical: 7,
-    borderRadius: 10,
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 12,
     backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
+    borderWidth: 1.2,
     borderColor: Colors.surfaceBorder
   },
   catPillActive: {
@@ -800,8 +804,9 @@ const styles = StyleSheet.create({
     borderColor: Colors.blue.border
   },
   catPillText: {
-    fontSize: 12,
-    color: Colors.textSecondary
+    fontSize: 13.5,
+    color: '#334155',
+    fontWeight: '600'
   },
   catPillTextActive: {
     color: Colors.blueLight,

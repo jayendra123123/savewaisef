@@ -12,7 +12,7 @@ interface ProgressBarProps {
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   percentage,
-  height = 8,
+  height = 10,
   color,
   autoColorByStatus = false,
   style
@@ -50,7 +50,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
 const styles = StyleSheet.create({
   background: {
     width: '100%',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#E2E8F0',
     overflow: 'hidden'
   },
   fill: {

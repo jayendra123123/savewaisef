@@ -24,7 +24,6 @@ import { formatCurrency } from '../../utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
 import { useMonth } from '../../context/MonthContext';
-import { MonthSelectorBar } from '../../components/common/MonthSelectorBar';
 import { MonthlyAnalysisView } from '../../components/analysis/MonthlyAnalysisView';
 
 type BudgetModuleTab = 'categories' | 'analysis';
@@ -134,7 +133,7 @@ export const BudgetScreen = ({ navigation, route }: any) => {
             onPress={() => openSetBudgetModal()}
             activeOpacity={0.8}
           >
-            <Ionicons name="add" size={16} color="#FFFFFF" />
+            <Ionicons name="add" size={18} color="#FFFFFF" />
             <Text style={styles.addPillText}>Set Budget</Text>
           </TouchableOpacity>
         ) : null}
@@ -152,7 +151,7 @@ export const BudgetScreen = ({ navigation, route }: any) => {
         >
           <Ionicons
             name="pie-chart"
-            size={14}
+            size={18}
             color={activeTab === 'categories' ? '#FFFFFF' : '#64748B'}
           />
           <Text
@@ -175,7 +174,7 @@ export const BudgetScreen = ({ navigation, route }: any) => {
         >
           <Ionicons
             name="stats-chart"
-            size={14}
+            size={18}
             color={activeTab === 'analysis' ? '#FFFFFF' : '#64748B'}
           />
           <Text
@@ -216,14 +215,11 @@ export const BudgetScreen = ({ navigation, route }: any) => {
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <View style={styles.headerSummaryContainer}>
-              {/* Month Selector for Budgets */}
-              <MonthSelectorBar style={{ marginBottom: 12 }} />
-
               {/* Premium Hero Overview Card */}
               <Card variant="purple" style={styles.summaryCard}>
                 <View style={styles.summaryCardTop}>
                   <View style={styles.summaryBadge}>
-                    <Ionicons name="shield-checkmark" size={14} color={Colors.purple.primary} />
+                    <Ionicons name="shield-checkmark" size={16} color={Colors.purple.primary} />
                     <Text style={styles.summaryBadgeText}>BUDGET CONTROL</Text>
                   </View>
                   <Text style={styles.usedPercentText}>{overallUsedPct}% USED</Text>
@@ -266,14 +262,14 @@ export const BudgetScreen = ({ navigation, route }: any) => {
                 <View style={styles.summaryProgressBox}>
                   <ProgressBar
                     percentage={overallUsedPct}
-                    height={7}
+                    height={10}
                     color={remaining < 0 ? Colors.statusOverBudget : Colors.purple.primary}
                   />
                 </View>
 
                 {overview?.warnings && overview.warnings.length > 0 && (
                   <View style={styles.warningAlertBox}>
-                    <Ionicons name="warning" size={15} color={Colors.statusNearLimit} />
+                    <Ionicons name="warning" size={18} color={Colors.statusNearLimit} />
                     <Text style={styles.warningAlertText}>{overview.warnings[0]}</Text>
                   </View>
                 )}
@@ -293,7 +289,7 @@ export const BudgetScreen = ({ navigation, route }: any) => {
               >
                 <View style={styles.budgetCardHeader}>
                   <View style={styles.catTitleRow}>
-                    <CategoryIcon category={item.category} size={20} />
+                    <CategoryIcon category={item.category} size={24} />
                     <View>
                       <Text style={styles.catName}>{item.category}</Text>
                       <Text style={styles.catTapHint}>Tap to adjust limit</Text>
@@ -398,7 +394,7 @@ export const BudgetScreen = ({ navigation, route }: any) => {
                       isActive && styles.catPillActive
                     ]}
                   >
-                    <CategoryIcon category={cat} size={14} />
+                    <CategoryIcon category={cat} size={18} />
                     <Text
                       style={[
                         styles.catPillText,
@@ -443,32 +439,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingBottom: 14
   },
   title: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textMuted,
     marginTop: 2
   },
   addPillBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
     backgroundColor: Colors.purple.primary,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 22
   },
   addPillText: {
     color: '#FFFFFF',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700'
   },
   centerContainer: {
@@ -479,292 +475,310 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: Colors.textSecondary,
-    fontSize: 13,
+    fontSize: 13.5,
     marginTop: 12
   },
   listContent: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingTop: 4
   },
   headerSummaryContainer: {
     marginBottom: 8
   },
   summaryCard: {
-    padding: 18,
-    marginBottom: 16
+    padding: 22,
+    marginBottom: 16,
+    borderRadius: 24
   },
   summaryCardTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14
+    marginBottom: 16
   },
   summaryBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
     backgroundColor: Colors.purpleMuted,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10
   },
   summaryBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: Colors.purple.primary,
     letterSpacing: 0.5
   },
   usedPercentText: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 13.5,
+    fontWeight: '800',
     color: Colors.textMuted
   },
   summaryMetricsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16
+    marginBottom: 18
   },
   summaryCol: {
     flex: 1
   },
   colDivider: {
     width: 1,
-    height: 32,
+    height: 34,
     backgroundColor: Colors.surfaceBorder,
     marginHorizontal: 8
   },
   summaryColLabel: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textMuted,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   summaryColValue: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '800',
-    marginTop: 3
+    marginTop: 4
   },
   summaryProgressBox: {
-    marginTop: 2
+    marginTop: 4
   },
   warningAlertBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     backgroundColor: 'rgba(245, 158, 11, 0.12)',
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    borderRadius: 10,
-    marginTop: 14,
-    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 12,
+    marginTop: 16,
+    borderWidth: 1.2,
     borderColor: 'rgba(245, 158, 11, 0.3)'
   },
   warningAlertText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.statusNearLimit,
-    fontWeight: '500',
-    flex: 1
+    fontWeight: '600',
+    flex: 1,
+    lineHeight: 19
   },
   categoriesSectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 6,
-    marginBottom: 10,
+    marginTop: 8,
+    marginBottom: 12,
     paddingHorizontal: 2
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   sectionCount: {
-    fontSize: 12,
+    fontSize: 13.5,
+    fontWeight: '600',
     color: Colors.textMuted
   },
   budgetCard: {
-    padding: 16,
-    marginBottom: 12
+    padding: 18,
+    marginBottom: 14,
+    borderRadius: 20
   },
   budgetCardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12
+    marginBottom: 14
   },
   catTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10
+    gap: 12
   },
   catName: {
-    fontSize: 15,
+    fontSize: 16.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   catTapHint: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   progressRow: {
-    marginBottom: 12
+    marginBottom: 14
   },
   detailsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderTopWidth: 1,
     borderTopColor: Colors.surfaceBorder,
-    paddingTop: 10
+    paddingTop: 12
   },
   detailCol: {
     flex: 1
   },
   detailLabel: {
-    fontSize: 11,
-    color: Colors.textMuted
+    fontSize: 12.5,
+    color: Colors.textMuted,
+    fontWeight: '600'
   },
   detailVal: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14.5,
+    fontWeight: '700',
     color: Colors.textPrimary,
-    marginTop: 2
+    marginTop: 3
   },
   emptyCard: {
-    padding: 28,
+    padding: 30,
     alignItems: 'center',
-    marginTop: 12
+    marginTop: 14
   },
   emptyIconBox: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     backgroundColor: Colors.purpleMuted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14
+    marginBottom: 16
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   emptySub: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textMuted,
     textAlign: 'center',
-    marginTop: 6,
-    lineHeight: 18
+    marginTop: 8,
+    lineHeight: 22
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'flex-end'
   },
   modalContainer: {
-    backgroundColor: Colors.surface,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
     padding: 24,
     borderWidth: 1,
-    borderColor: Colors.surfaceBorder
+    borderColor: '#E2E8F0',
+    shadowColor: '#475569',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    elevation: 12
   },
   sheetHandle: {
-    width: 36,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.surfaceBorder,
+    width: 40,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: '#CBD5E1',
     alignSelf: 'center',
-    marginBottom: 16
+    marginBottom: 18
   },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 16
+    marginBottom: 18
   },
   modalTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
-    color: Colors.textPrimary
+    color: '#0F172A'
   },
   modalSubtitle: {
-    fontSize: 12,
-    color: Colors.textMuted,
-    marginTop: 2
+    fontSize: 14,
+    color: '#64748B',
+    marginTop: 3
   },
   closeBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.surfaceElevated,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center'
   },
   inputLabel: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '600',
-    marginBottom: 8
+    color: '#1E293B',
+    fontSize: 14.5,
+    fontWeight: '700',
+    marginBottom: 10
   },
   catGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 14
+    gap: 10,
+    marginBottom: 18
   },
   catPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 10,
-    backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
-    borderColor: Colors.surfaceBorder
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 12,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1.2,
+    borderColor: '#E2E8F0'
   },
   catPillActive: {
-    backgroundColor: Colors.purpleMuted,
-    borderColor: Colors.purple.border
+    backgroundColor: '#FAF5FF',
+    borderColor: Colors.purple.primary
   },
   catPillText: {
-    fontSize: 12,
-    color: Colors.textSecondary
+    fontSize: 13.5,
+    color: '#334155',
+    fontWeight: '600'
   },
   catPillTextActive: {
-    color: Colors.purpleLight,
+    color: Colors.purple.primary,
     fontWeight: '700'
   },
   tabSegmentBar: {
     flexDirection: 'row',
-    backgroundColor: '#0F1628',
-    borderRadius: 14,
-    padding: 4,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 5,
     marginHorizontal: 16,
-    marginBottom: 14,
+    marginBottom: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)'
+    borderColor: '#E2E8F0',
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2
   },
   tabSegmentBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 8,
-    borderRadius: 10
+    gap: 8,
+    paddingVertical: 10,
+    borderRadius: 12
   },
   tabSegmentBtnActive: {
     backgroundColor: Colors.purple.primary,
     shadowColor: Colors.purple.primary,
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 3
+    shadowRadius: 6,
+    elevation: 4
   },
   tabSegmentText: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '600',
     color: '#64748B'
   },

@@ -187,7 +187,7 @@ export const MonthCalendarModal: React.FC<MonthCalendarModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.82)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20
@@ -195,16 +195,16 @@ const styles = StyleSheet.create({
   modalCard: {
     width: '100%',
     maxWidth: 360,
-    backgroundColor: '#0F1628',
+    backgroundColor: '#FFFFFF',
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderColor: '#E2E8F0',
     padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.5,
+    shadowColor: '#475569',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.15,
     shadowRadius: 24,
-    elevation: 24
+    elevation: 16
   },
   modalHeader: {
     flexDirection: 'row',
@@ -221,14 +221,14 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: 'rgba(139, 92, 246, 0.15)',
+    backgroundColor: '#FAF5FF',
     alignItems: 'center',
     justifyContent: 'center'
   },
   modalTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: Colors.textPrimary
+    color: '#0F172A'
   },
   closeBtn: {
     padding: 6,
@@ -238,13 +238,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: '#F8FAFC',
     borderRadius: 14,
     paddingHorizontal: 8,
     paddingVertical: 6,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)'
+    borderColor: '#E2E8F0'
   },
   yearNavBtn: {
     width: 32,
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   yearLabel: {
     fontSize: 16,
     fontWeight: '700',
-    color: Colors.textPrimary,
+    color: '#0F172A',
     letterSpacing: 0.5
   },
   monthsGrid: {
@@ -273,39 +273,39 @@ const styles = StyleSheet.create({
     width: '31%',
     height: 44,
     borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#F8FAFC',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
+    borderColor: '#E2E8F0',
     position: 'relative'
   },
   monthCellSelected: {
     backgroundColor: Colors.purple.primary,
-    borderColor: Colors.purple.light
+    borderColor: Colors.purple.primary
   },
   monthCellCurrent: {
     borderColor: Colors.blue.primary,
-    backgroundColor: 'rgba(59, 130, 246, 0.12)'
+    backgroundColor: '#EFF6FF'
   },
   monthCellDisabled: {
-    opacity: 0.25
+    opacity: 0.35
   },
   monthCellText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#94A3B8'
+    color: '#334155'
   },
   monthCellTextSelected: {
     color: '#FFFFFF',
     fontWeight: '700'
   },
   monthCellTextCurrent: {
-    color: Colors.blue.light,
+    color: Colors.blue.primary,
     fontWeight: '700'
   },
   monthCellTextDisabled: {
-    color: '#64748B'
+    color: '#94A3B8'
   },
   currentDot: {
     position: 'absolute',
@@ -320,15 +320,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+    backgroundColor: '#FAF5FF',
     borderWidth: 1,
-    borderColor: Colors.purple.border,
+    borderColor: '#E9D5FF',
     borderRadius: 12,
     paddingVertical: 10
   },
   jumpBtnText: {
     fontSize: 12.5,
-    fontWeight: '600',
-    color: '#FFFFFF'
+    fontWeight: '700',
+    color: Colors.purple.primary
   }
 });

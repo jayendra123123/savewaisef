@@ -1,43 +1,43 @@
 /**
- * SaveWise AI — Premium Fintech Theme
- * Primary Visual Palette: Purple + Green + Blue
+ * SaveWise AI — Premium Light Fintech Theme System
+ * Primary Visual Identity: Clean White + Royal Purple + Electric Blue + Emerald Green
  */
 
 const purplePalette = {
-  primary: '#8B5CF6',
-  light: '#A78BFA',
-  dark: '#6D28D9',
-  muted: 'rgba(139, 92, 246, 0.12)',
-  border: 'rgba(139, 92, 246, 0.3)',
-  glow: 'rgba(139, 92, 246, 0.2)'
+  primary: '#7C3AED',
+  light: '#8B5CF6',
+  dark: '#5B21B6',
+  muted: '#FAF5FF',
+  border: '#E9D5FF',
+  glow: 'rgba(124, 58, 237, 0.12)'
 };
 
 const greenPalette = {
-  primary: '#10B981',
-  light: '#34D399',
-  dark: '#059669',
-  muted: 'rgba(16, 185, 129, 0.12)',
-  border: 'rgba(16, 185, 129, 0.3)',
-  glow: 'rgba(16, 185, 129, 0.2)'
+  primary: '#059669',
+  light: '#10B981',
+  dark: '#047857',
+  muted: '#F0FDF4',
+  border: '#BBF7D0',
+  glow: 'rgba(5, 150, 105, 0.12)'
 };
 
 const bluePalette = {
-  primary: '#3B82F6',
-  light: '#60A5FA',
+  primary: '#2563EB',
+  light: '#3B82F6',
   dark: '#1D4ED8',
-  muted: 'rgba(59, 130, 246, 0.12)',
-  border: 'rgba(59, 130, 246, 0.3)',
-  glow: 'rgba(59, 130, 246, 0.2)'
+  muted: '#EFF6FF',
+  border: '#BFDBFE',
+  glow: 'rgba(37, 99, 235, 0.12)'
 };
 
 export const Colors = {
-  // Deep Backgrounds (Obsidian & Midnight Slate)
-  background: '#090D16',
-  backgroundSecondary: '#0E1322',
-  surface: '#13192B',
-  surfaceElevated: '#1A2238',
-  surfaceBorder: 'rgba(255, 255, 255, 0.08)',
-  surfaceBorderHighlight: 'rgba(139, 92, 246, 0.25)',
+  // Clean Light Backgrounds
+  background: '#F8FAFC',            // Crisp, modern light slate background
+  backgroundSecondary: '#FFFFFF',   // Pure White for panels & inputs
+  surface: '#FFFFFF',               // Crisp White Card surface
+  surfaceElevated: '#FFFFFF',       // Elevated Card surface with soft shadow
+  surfaceBorder: '#E2E8F0',         // Soft slate 200 border
+  surfaceBorderHighlight: 'rgba(124, 58, 237, 0.25)',
 
   // Primary Theme: Purple + Green + Blue Palettes
   purple: purplePalette,
@@ -45,50 +45,50 @@ export const Colors = {
   blue: bluePalette,
 
   // Direct string shortcuts for styles
-  purpleLight: '#A78BFA',
-  purpleMuted: 'rgba(139, 92, 246, 0.12)',
-  purpleBorder: 'rgba(139, 92, 246, 0.3)',
-  purpleGlow: 'rgba(139, 92, 246, 0.2)',
+  purpleLight: '#7C3AED',
+  purpleMuted: '#FAF5FF',
+  purpleBorder: '#E9D5FF',
+  purpleGlow: 'rgba(124, 58, 237, 0.12)',
 
-  greenLight: '#34D399',
-  greenMuted: 'rgba(16, 185, 129, 0.12)',
-  greenBorder: 'rgba(16, 185, 129, 0.3)',
-  greenGlow: 'rgba(16, 185, 129, 0.2)',
+  greenLight: '#059669',
+  greenMuted: '#F0FDF4',
+  greenBorder: '#BBF7D0',
+  greenGlow: 'rgba(5, 150, 105, 0.12)',
 
-  blueLight: '#60A5FA',
-  blueMuted: 'rgba(59, 130, 246, 0.12)',
-  blueBorder: 'rgba(59, 130, 246, 0.3)',
-  blueGlow: 'rgba(59, 130, 246, 0.2)',
+  blueLight: '#2563EB',
+  blueMuted: '#EFF6FF',
+  blueBorder: '#BFDBFE',
+  blueGlow: 'rgba(37, 99, 235, 0.12)',
 
   // Semantic Shortcuts (Strings)
-  primary: '#10B981',        // Emerald Green (Growth, Savings, Safe)
-  primaryLight: '#34D399',
-  primaryDark: '#059669',
-  primaryMuted: 'rgba(16, 185, 129, 0.12)',
+  primary: '#059669',               // Emerald Green (Growth, Savings, Safe)
+  primaryLight: '#10B981',
+  primaryDark: '#047857',
+  primaryMuted: '#F0FDF4',
 
-  secondary: '#8B5CF6',      // Royal Purple (AI Coach, Goals, Intel)
-  secondaryLight: '#A78BFA',
-  secondaryMuted: 'rgba(139, 92, 246, 0.12)',
+  secondary: '#7C3AED',             // Royal Purple (AI Coach, Goals, Intel)
+  secondaryLight: '#8B5CF6',
+  secondaryMuted: '#FAF5FF',
 
-  accent: '#3B82F6',         // Electric Blue (Metrics, Analysis)
-  accentLight: '#60A5FA',
-  accentMuted: 'rgba(59, 130, 246, 0.12)',
+  accent: '#2563EB',                // Electric Blue (Metrics, Analysis)
+  accentLight: '#3B82F6',
+  accentMuted: '#EFF6FF',
 
   // Financial Status Indicators
-  statusSafe: '#10B981',
-  statusNearLimit: '#F59E0B',
-  statusOverBudget: '#EF4444',
+  statusSafe: '#059669',
+  statusNearLimit: '#D97706',
+  statusOverBudget: '#DC2626',
 
-  // Typography
-  textPrimary: '#F8FAFC',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
-  textOnPrimary: '#041F17',
+  // Typography (Ultra-crisp dark slate on light - High Contrast for legibility)
+  textPrimary: '#0F172A',           // Slate 900 - Dark charcoal for maximum readability
+  textSecondary: '#334155',         // Slate 700 - High-contrast readable secondary
+  textMuted: '#64748B',             // Slate 500 - Clear legible metadata (never washed out)
+  textOnPrimary: '#FFFFFF',
   textOnPurple: '#FFFFFF',
 
   // Utility
-  cardBorder: 'rgba(255, 255, 255, 0.08)',
-  divider: 'rgba(255, 255, 255, 0.06)',
+  cardBorder: '#E2E8F0',
+  divider: '#F1F5F9',
   white: '#FFFFFF',
   black: '#000000',
   transparent: 'transparent'

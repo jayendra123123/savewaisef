@@ -12,23 +12,23 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
       case 'OVER_BUDGET':
         return {
           label: 'OVER BUDGET',
-          bg: 'rgba(239, 68, 68, 0.15)',
-          color: Colors.statusOverBudget,
-          border: 'rgba(239, 68, 68, 0.4)'
+          bg: '#FEF2F2',
+          color: '#DC2626',
+          border: '#FECACA'
         };
       case 'NEAR_LIMIT':
         return {
           label: 'NEAR LIMIT',
-          bg: 'rgba(245, 158, 11, 0.15)',
-          color: Colors.statusNearLimit,
-          border: 'rgba(245, 158, 11, 0.4)'
+          bg: '#FFFBEB',
+          color: '#D97706',
+          border: '#FDE68A'
         };
       default:
         return {
           label: 'SAFE',
-          bg: 'rgba(16, 185, 129, 0.15)',
-          color: Colors.statusSafe,
-          border: 'rgba(16, 185, 129, 0.4)'
+          bg: '#F0FDF4',
+          color: '#059669',
+          border: '#BBF7D0'
         };
     }
   };
@@ -49,15 +49,15 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+    borderWidth: 1.2,
     alignSelf: 'flex-start'
   },
   text: {
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: 12,
+    fontWeight: '800',
     letterSpacing: 0.5
   }
 });

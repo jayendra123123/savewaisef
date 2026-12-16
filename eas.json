@@ -5,10 +5,12 @@
   },
   "build": {
     "development": {
+      "environment": "development",
       "developmentClient": true,
       "distribution": "internal"
     },
     "preview": {
+      "environment": "preview",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
@@ -18,7 +20,14 @@
         "EAS_SKIP_AUTO_FINGERPRINT": "1"
       }
     },
+    "notification-preview": {
+      "extends": "preview",
+      "env": {
+        "SAVEWISE_NOTIFICATION_PREVIEW": "1"
+      }
+    },
     "production": {
+      "environment": "production",
       "android": {
         "buildType": "apk"
       },

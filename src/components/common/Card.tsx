@@ -29,34 +29,39 @@ export const Card: React.FC<CardProps> = ({ children, style, variant = 'default'
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 20,
-    padding: 18,
-    marginVertical: 6,
-    borderWidth: 1,
-    shadowColor: '#000',
+    borderRadius: 22,
+    padding: 20,
+    marginVertical: 8,
+    borderWidth: 1.5,
+    shadowColor: '#475569',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 4
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3
   },
   defaultCard: {
-    backgroundColor: Colors.surface,
-    borderColor: Colors.surfaceBorder
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E2E8F0'
   },
   elevatedCard: {
-    backgroundColor: Colors.surfaceElevated,
-    borderColor: Colors.surfaceBorder
+    backgroundColor: '#FFFFFF',
+    borderColor: '#CBD5E1',
+    shadowColor: '#334155',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    elevation: 5
   },
   purpleCard: {
-    backgroundColor: 'rgba(139, 92, 246, 0.08)',
-    borderColor: Colors.purpleBorder
+    backgroundColor: '#FAF5FF',
+    borderColor: '#E9D5FF'
   },
   greenCard: {
-    backgroundColor: 'rgba(16, 185, 129, 0.08)',
-    borderColor: Colors.greenBorder
+    backgroundColor: '#F0FDF4',
+    borderColor: '#BBF7D0'
   },
   blueCard: {
-    backgroundColor: 'rgba(59, 130, 246, 0.08)',
-    borderColor: Colors.blueBorder
+    backgroundColor: '#EFF6FF',
+    borderColor: '#BFDBFE'
   }
 });

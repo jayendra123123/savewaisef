@@ -106,20 +106,21 @@ export const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   baseContainer: {
-    height: 48,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
     marginVertical: 6,
-    gap: 6
+    gap: 8
   },
   compactContainer: {
-    height: 36,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-    marginVertical: 0
+    height: 42,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    marginVertical: 0,
+    gap: 6
   },
   primaryContainer: {
     backgroundColor: Colors.primary,
@@ -147,7 +148,7 @@ const styles = StyleSheet.create({
   },
   secondaryContainer: {
     backgroundColor: Colors.surfaceElevated,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: Colors.surfaceBorder
   },
   outlineContainer: {
@@ -157,20 +158,20 @@ const styles = StyleSheet.create({
   },
   dangerContainer: {
     backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: 'rgba(239, 68, 68, 0.3)'
   },
   disabled: {
     opacity: 0.5
   },
   baseText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     letterSpacing: 0.2
   },
   compactText: {
-    fontSize: 12,
-    fontWeight: '600'
+    fontSize: 13.5,
+    fontWeight: '700'
   },
   primaryText: {
     color: Colors.textOnPrimary

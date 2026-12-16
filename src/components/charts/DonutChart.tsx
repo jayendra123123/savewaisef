@@ -54,7 +54,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
             cx={center}
             cy={center}
             r={radius}
-            stroke="rgba(255, 255, 255, 0.05)"
+            stroke="#F1F5F9"
             strokeWidth={strokeWidth}
             fill="transparent"
           />

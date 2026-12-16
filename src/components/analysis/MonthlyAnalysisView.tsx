@@ -116,7 +116,7 @@ export const MonthlyAnalysisView: React.FC<MonthlyAnalysisViewProps> = ({
   const fetchAnalysis = useCallback(
     async (monthToFetch: string, triggerAi = false) => {
       try {
-        if (!data) setLoading(true);
+        setLoading(true);
         if (triggerAi) setAiGenerating(true);
 
         const res = triggerAi
@@ -132,7 +132,7 @@ export const MonthlyAnalysisView: React.FC<MonthlyAnalysisViewProps> = ({
         setAiGenerating(false);
       }
     },
-    [data]
+    []
   );
 
   useEffect(() => {
@@ -605,7 +605,7 @@ export const MonthlyAnalysisView: React.FC<MonthlyAnalysisViewProps> = ({
             <View style={styles.aiHeaderRow}>
               <View style={styles.aiBadge}>
                 <Ionicons name="sparkles" size={15} color={Colors.purple.light} />
-                <Text style={styles.aiBadgeText}>GEMINI MONTHLY COACH</Text>
+                <Text style={styles.aiBadgeText}>AI MONTHLY COACH</Text>
               </View>
               <TouchableOpacity
                 onPress={handleTriggerAi}
@@ -823,21 +823,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#0F1628',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    paddingHorizontal: 6,
-    paddingVertical: 6,
-    marginBottom: 14
+    borderColor: Colors.surfaceBorder,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    marginBottom: 14,
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2
   },
   monthNavBtn: {
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: '#F8FAFC',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.surfaceBorder
   },
   monthNavBtnDisabled: {
     opacity: 0.3
@@ -848,15 +855,15 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+    backgroundColor: Colors.purple.muted,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.25)'
+    borderColor: Colors.purple.border
   },
   monthTitleText: {
     fontSize: 14,
     fontWeight: '700',
-    color: Colors.textPrimary
+    color: Colors.purple.primary
   },
   summaryHeroCard: {
     marginBottom: 14
@@ -871,32 +878,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(139, 92, 246, 0.18)',
+    backgroundColor: Colors.purple.muted,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.3)'
+    borderColor: Colors.purple.border
   },
   heroBadgeText: {
     fontSize: 10.5,
     fontWeight: '700',
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     letterSpacing: 0.5
   },
   txnCountPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: Colors.purple.muted,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 6
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: Colors.purple.border
   },
   txnCountText: {
     fontSize: 11,
-    fontWeight: '500',
-    color: '#94A3B8'
+    fontWeight: '600',
+    color: Colors.purple.primary
   },
   heroMainMetricRow: {
     flexDirection: 'row',
@@ -907,7 +916,7 @@ const styles = StyleSheet.create({
   heroMetricLabel: {
     fontSize: 11.5,
     fontWeight: '600',
-    color: '#A78BFA',
+    color: Colors.purple.primary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 2
@@ -915,7 +924,7 @@ const styles = StyleSheet.create({
   heroSavingsValue: {
     fontSize: 30,
     fontWeight: '800',
-    color: '#FFFFFF',
+    color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   savingsRateBox: {
@@ -929,17 +938,17 @@ const styles = StyleSheet.create({
   savingsRateSub: {
     fontSize: 9.5,
     fontWeight: '700',
-    color: '#94A3B8',
+    color: Colors.textSecondary,
     letterSpacing: 0.5
   },
   metricsGrid: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(0, 0, 0, 0.25)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 4,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)'
+    borderColor: Colors.purple.border
   },
   metricItem: {
     flex: 1,
@@ -948,7 +957,7 @@ const styles = StyleSheet.create({
   metricItemLabel: {
     fontSize: 9.5,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: Colors.textSecondary,
     marginBottom: 2
   },
   metricItemVal: {
@@ -959,7 +968,7 @@ const styles = StyleSheet.create({
     width: 1,
     height: '70%',
     alignSelf: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)'
+    backgroundColor: Colors.purple.border
   },
   comparisonCard: {
     marginBottom: 14
@@ -984,7 +993,7 @@ const styles = StyleSheet.create({
   compareVsText: {
     fontSize: 11.5,
     fontWeight: '600',
-    color: '#94A3B8'
+    color: Colors.textSecondary
   },
   momAmountsRow: {
     flexDirection: 'row',
@@ -995,7 +1004,7 @@ const styles = StyleSheet.create({
   momLabel: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#64748B',
+    color: Colors.textSecondary,
     marginBottom: 2
   },
   momAmountThis: {
@@ -1006,13 +1015,13 @@ const styles = StyleSheet.create({
   momAmountPrev: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#94A3B8'
+    color: Colors.textMuted
   },
   momArrowBox: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#F1F5F9',
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -1027,12 +1036,12 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(245, 158, 11, 0.25)'
   },
   indicatorBannerSafe: {
-    backgroundColor: 'rgba(16, 185, 129, 0.1)',
-    borderColor: 'rgba(16, 185, 129, 0.25)'
+    backgroundColor: Colors.green.muted,
+    borderColor: Colors.green.border
   },
   indicatorBannerNeutral: {
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    borderColor: 'rgba(255, 255, 255, 0.08)'
+    backgroundColor: '#F8FAFC',
+    borderColor: Colors.surfaceBorder
   },
   indicatorText: {
     fontSize: 12,
@@ -1045,7 +1054,7 @@ const styles = StyleSheet.create({
     color: Colors.greenLight
   },
   indicatorTextNeutral: {
-    color: '#94A3B8'
+    color: Colors.textSecondary
   },
   insightSection: {
     marginBottom: 14
@@ -1063,18 +1072,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(139, 92, 246, 0.12)',
+    backgroundColor: Colors.purple.muted,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: 'rgba(139, 92, 246, 0.25)'
+    borderColor: Colors.purple.border
   },
   topCatHighlightText: {
     fontSize: 12,
     fontWeight: '600',
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     flex: 1
   },
   categoryRow: {
@@ -1083,7 +1092,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.05)'
+    borderBottomColor: '#F1F5F9'
   },
   categoryLeft: {
     flexDirection: 'row',
@@ -1102,7 +1111,7 @@ const styles = StyleSheet.create({
   categorySubText: {
     fontSize: 10.5,
     fontWeight: '500',
-    color: '#64748B'
+    color: Colors.textSecondary
   },
   categoryRight: {
     alignItems: 'flex-end',
@@ -1124,25 +1133,25 @@ const styles = StyleSheet.create({
     color: Colors.greenLight
   },
   catChangeSame: {
-    color: '#64748B'
+    color: Colors.textSecondary
   },
   catNewPill: {
     fontSize: 9.5,
     fontWeight: '600',
-    color: Colors.blue.light
+    color: Colors.blue.primary
   },
   topTxnRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.05)'
+    borderBottomColor: '#F1F5F9'
   },
   txnRankBox: {
     width: 26,
     height: 26,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#F1F5F9',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10
@@ -1150,7 +1159,7 @@ const styles = StyleSheet.create({
   txnRankText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#94A3B8'
+    color: Colors.textSecondary
   },
   txnInfo: {
     flex: 1
@@ -1162,7 +1171,7 @@ const styles = StyleSheet.create({
   },
   txnSub: {
     fontSize: 10.5,
-    color: '#64748B',
+    color: Colors.textSecondary,
     marginTop: 1
   },
   txnAmount: {
@@ -1174,16 +1183,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+    backgroundColor: '#FEF3C7',
     borderRadius: 10,
     padding: 10,
     borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.2)'
+    borderColor: '#FDE68A'
   },
   dailyHighlightText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#FCD34D',
+    color: '#B45309',
     flex: 1
   },
   targetStatusBadge: {
@@ -1204,7 +1213,7 @@ const styles = StyleSheet.create({
   },
   savingsSubLabel: {
     fontSize: 10.5,
-    color: '#94A3B8',
+    color: Colors.textSecondary,
     fontWeight: '500'
   },
   savingsSubVal: {
@@ -1230,7 +1239,7 @@ const styles = StyleSheet.create({
   aiBadgeText: {
     fontSize: 12,
     fontWeight: '700',
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     letterSpacing: 0.5
   },
   reanalyzeBtn: {
@@ -1254,24 +1263,24 @@ const styles = StyleSheet.create({
     marginBottom: 12
   },
   aiSectionBox: {
-    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    backgroundColor: '#F8FAFC',
     borderRadius: 10,
     padding: 10,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)'
+    borderColor: Colors.surfaceBorder
   },
   aiSectionHeading: {
     fontSize: 11,
     fontWeight: '700',
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     marginBottom: 4,
     textTransform: 'uppercase'
   },
   aiSectionBody: {
     fontSize: 11.5,
     lineHeight: 16,
-    color: '#CBD5E1'
+    color: Colors.textSecondary
   },
   bulletRow: {
     flexDirection: 'row',
@@ -1281,13 +1290,13 @@ const styles = StyleSheet.create({
   },
   bulletText: {
     fontSize: 11.5,
-    color: '#CBD5E1',
+    color: Colors.textSecondary,
     flex: 1,
     lineHeight: 16
   },
   disclaimerText: {
     fontSize: 9.5,
-    color: '#64748B',
+    color: Colors.textMuted,
     fontStyle: 'italic',
     marginTop: 6
   },
@@ -1302,7 +1311,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: Colors.purple.muted,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12
@@ -1315,7 +1324,7 @@ const styles = StyleSheet.create({
   },
   emptySubtitle: {
     fontSize: 12,
-    color: '#94A3B8',
+    color: Colors.textMuted,
     textAlign: 'center',
     lineHeight: 17,
     marginBottom: 16
@@ -1355,11 +1364,11 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'flex-end'
   },
   modalContent: {
-    backgroundColor: Colors.surface,
+    backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 22,
@@ -1380,7 +1389,7 @@ const styles = StyleSheet.create({
   },
   modalSub: {
     fontSize: 11,
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     marginTop: 2,
     fontWeight: '600'
   },
@@ -1395,7 +1404,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
@@ -1409,7 +1418,7 @@ const styles = StyleSheet.create({
     fontWeight: '500'
   },
   quickDateChipTextActive: {
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     fontWeight: '700'
   },
   categorySelectLabel: {
@@ -1429,7 +1438,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
-    backgroundColor: Colors.surfaceElevated,
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
@@ -1442,7 +1451,7 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary
   },
   catPillTextActive: {
-    color: Colors.purple.light,
+    color: Colors.purple.primary,
     fontWeight: '700'
   }
 });

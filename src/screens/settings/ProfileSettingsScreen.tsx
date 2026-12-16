@@ -14,6 +14,7 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
 import { useAuth } from '../../context/AuthContext';
+import { useNotifications } from '../../context/NotificationContext';
 import { profileApi } from '../../api/services';
 import { formatCurrency } from '../../utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
@@ -23,6 +24,7 @@ const CURRENCIES = ['₹', '$', '€', '£'];
 export const ProfileSettingsScreen = ({ navigation }: any) => {
   const insets = useSafeAreaInsets();
   const { user, profile, logout, refreshProfile } = useAuth();
+  const { unreadCount } = useNotifications();
 
   const [fullName, setFullName] = useState(user?.fullName || '');
   const [currency, setCurrency] = useState(profile?.currency || '₹');
@@ -84,7 +86,7 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
           onPress={() => navigation.goBack()}
           activeOpacity={0.8}
         >
-          <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={22} color={Colors.textPrimary} />
         </TouchableOpacity>
         <View>
           <Text style={styles.title}>Settings & Profile</Text>
@@ -99,7 +101,7 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
         {/* User Card */}
         <Card variant="purple" style={styles.userCard}>
           <View style={styles.avatarCircle}>
-            <Ionicons name="person" size={22} color={Colors.purple.primary} />
+            <Ionicons name="person" size={26} color={Colors.purple.primary} />
           </View>
           <View style={styles.userInfo}>
             <Text style={styles.userName}>{user?.fullName || 'SaveWise Member'}</Text>
@@ -108,6 +110,48 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
           <View style={styles.planBadge}>
             <Text style={styles.planBadgeText}>SAVER</Text>
           </View>
+        </Card>
+
+        {/* Notifications */}
+        <Text style={styles.sectionHeading}>Notifications</Text>
+        <Card style={styles.navCard}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => navigation.navigate('Notifications')}
+            activeOpacity={0.7}
+          >
+            <View style={styles.navItemLeft}>
+              <View style={[styles.navIconBox, { backgroundColor: Colors.purple.muted }]}>
+                <Ionicons name="notifications-outline" size={20} color={Colors.purple.primary} />
+              </View>
+              <View>
+                <Text style={styles.navItemText}>Notification History</Text>
+                <Text style={styles.navItemSub}>
+                  {unreadCount > 0 ? `${unreadCount} unread notification(s)` : 'Alerts, reminders & budget warnings'}
+                </Text>
+              </View>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
+          </TouchableOpacity>
+
+          <View style={styles.navDivider} />
+
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => navigation.navigate('NotificationSettings')}
+            activeOpacity={0.7}
+          >
+            <View style={styles.navItemLeft}>
+              <View style={[styles.navIconBox, { backgroundColor: Colors.greenMuted }]}>
+                <Ionicons name="options-outline" size={20} color={Colors.green.primary} />
+              </View>
+              <View>
+                <Text style={styles.navItemText}>Notification Preferences</Text>
+                <Text style={styles.navItemSub}>Push delivery, categories & test push</Text>
+              </View>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
+          </TouchableOpacity>
         </Card>
 
         {/* Quick Links Section */}
@@ -120,14 +164,14 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
           >
             <View style={styles.navItemLeft}>
               <View style={[styles.navIconBox, { backgroundColor: Colors.blueMuted }]}>
-                <Ionicons name="analytics-outline" size={18} color={Colors.blue.primary} />
+                <Ionicons name="analytics-outline" size={20} color={Colors.blue.primary} />
               </View>
               <View>
                 <Text style={styles.navItemText}>Comprehensive Reports</Text>
                 <Text style={styles.navItemSub}>Monthly & annual spending breakdown</Text>
               </View>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.textMuted} />
+            <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
           </TouchableOpacity>
 
           <View style={styles.navDivider} />
@@ -139,14 +183,14 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
           >
             <View style={styles.navItemLeft}>
               <View style={[styles.navIconBox, { backgroundColor: Colors.primaryMuted }]}>
-                <Ionicons name="trending-up-outline" size={18} color={Colors.green.primary} />
+                <Ionicons name="trending-up-outline" size={20} color={Colors.green.primary} />
               </View>
               <View>
                 <Text style={styles.navItemText}>Savings Performance</Text>
                 <Text style={styles.navItemSub}>Track historical targets & projections</Text>
               </View>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={Colors.textMuted} />
+            <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
           </TouchableOpacity>
         </Card>
 
@@ -211,20 +255,20 @@ export const ProfileSettingsScreen = ({ navigation }: any) => {
             variant="purple"
             onPress={handleUpdate}
             loading={saving}
-            style={{ marginTop: 14 }}
+            style={{ marginTop: 18, height: 52 }}
           />
         </Card>
 
         {/* SaveWise AI Philosophy Card */}
         <Card variant="blue" style={styles.philosophyCard}>
           <View style={styles.philoHeader}>
-            <Ionicons name="shield-checkmark" size={16} color={Colors.blue.primary} />
+            <Ionicons name="shield-checkmark" size={18} color={Colors.blue.primary} />
             <Text style={styles.philoTitle}>SaveWise AI Philosophy</Text>
           </View>
           <Text style={styles.philoStep}>1. <Text style={styles.philoStepBold}>Income</Text> arrives each month</Text>
           <Text style={styles.philoStep}>2. <Text style={styles.philoStepBold}>Save First</Text> committed savings target</Text>
           <Text style={styles.philoStep}>3. <Text style={styles.philoStepBold}>Control Spending</Text> with category ceilings</Text>
-          <Text style={styles.philoStep}>4. <Text style={styles.philoStepBold}>Analyze & Improve</Text> via Gemini AI coach</Text>
+          <Text style={styles.philoStep}>4. <Text style={styles.philoStepBold}>Analyze & Improve</Text> via SaveWise AI coach</Text>
           <Text style={styles.philoStep}>5. <Text style={styles.philoStepBold}>Reach Life Goals</Text> on schedule</Text>
         </Card>
 
@@ -249,13 +293,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingBottom: 14,
-    gap: 12
+    paddingBottom: 16,
+    gap: 14
   },
   backBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: Colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -263,15 +307,15 @@ const styles = StyleSheet.create({
     borderColor: Colors.surfaceBorder
   },
   title: {
-    fontSize: 22,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   subtitle: {
-    fontSize: 11,
+    fontSize: 13.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   scroll: {
     paddingHorizontal: 20,
@@ -280,182 +324,185 @@ const styles = StyleSheet.create({
   userCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    marginBottom: 14
+    padding: 18,
+    marginBottom: 16
   },
   avatarCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: Colors.purpleMuted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12
+    marginRight: 14
   },
   userInfo: {
     flex: 1
   },
   userName: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   userEmail: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textMuted,
-    marginTop: 2
+    marginTop: 3
   },
   planBadge: {
-    backgroundColor: Colors.purpleMuted,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8
+    backgroundColor: Colors.purple.muted,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.purple.border
   },
   planBadgeText: {
-    fontSize: 10,
+    fontSize: 11.5,
     fontWeight: '800',
-    color: Colors.purpleLight,
+    color: Colors.purple.primary,
     letterSpacing: 0.5
   },
   sectionHeading: {
-    fontSize: 12,
-    fontWeight: '700',
+    fontSize: 13,
+    fontWeight: '800',
     color: Colors.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginTop: 10,
-    marginBottom: 8,
+    letterSpacing: 0.6,
+    marginTop: 14,
+    marginBottom: 10,
     marginLeft: 2
   },
   navCard: {
     padding: 0,
     overflow: 'hidden',
-    marginBottom: 14
+    marginBottom: 16
   },
   navItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16
+    padding: 18
   },
   navItemLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12
+    gap: 14
   },
   navIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center'
   },
   navItemText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   navItemSub: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   navDivider: {
     height: 1,
     backgroundColor: Colors.surfaceBorder
   },
   formCard: {
-    padding: 18,
-    marginBottom: 14
+    padding: 22,
+    marginBottom: 16
   },
   inputLabel: {
-    fontSize: 13,
-    color: Colors.textSecondary,
-    fontWeight: '600',
-    marginBottom: 8
+    fontSize: 14.5,
+    color: '#1E293B',
+    fontWeight: '700',
+    marginBottom: 10
   },
   currencyRow: {
     flexDirection: 'row',
     gap: 10,
-    marginBottom: 12
+    marginBottom: 14
   },
   currPill: {
     flex: 1,
-    height: 42,
-    borderRadius: 10,
-    backgroundColor: Colors.surfaceElevated,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#F8FAFC',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
   currPillActive: {
-    backgroundColor: Colors.purpleMuted,
+    backgroundColor: Colors.purple.muted,
     borderColor: Colors.purple.border
   },
   currText: {
-    fontSize: 16,
+    fontSize: 18,
     color: Colors.textSecondary,
     fontWeight: '600'
   },
   currTextActive: {
-    color: Colors.purpleLight,
+    color: Colors.purple.primary,
     fontWeight: '800'
   },
   calcNotice: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: Colors.surfaceElevated,
-    padding: 14,
-    borderRadius: 12,
-    marginTop: 6,
-    marginBottom: 4,
+    backgroundColor: '#F8FAFC',
+    padding: 16,
+    borderRadius: 16,
+    marginTop: 8,
+    marginBottom: 6,
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
   calcLabel: {
-    fontSize: 13,
+    fontSize: 14.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   calcSub: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   calcVal: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '800',
     color: Colors.greenLight
   },
   philosophyCard: {
-    padding: 16,
-    marginBottom: 16
+    padding: 18,
+    marginBottom: 18
   },
   philoHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginBottom: 10
+    gap: 8,
+    marginBottom: 12
   },
   philoTitle: {
-    fontSize: 13,
+    fontSize: 14.5,
     fontWeight: '800',
     color: Colors.blueLight,
     letterSpacing: 0.5
   },
   philoStep: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textSecondary,
-    marginVertical: 2,
-    lineHeight: 18
+    marginVertical: 3,
+    lineHeight: 21
   },
   philoStepBold: {
     fontWeight: '700',
     color: Colors.textPrimary
   },
   logoutBtn: {
-    marginBottom: 16
+    marginBottom: 20,
+    height: 52
   }
 });

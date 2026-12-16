@@ -8,6 +8,8 @@ import {
   getAccessToken,
   onAuthCleared
 } from '../api/client';
+import { unregisterPushDevice } from '../notifications/pushNotifications';
+import { setLocalTaskReminderOwner } from '../notifications/localTaskReminders';
 
 interface AuthContextType {
   user: User | null;
@@ -115,6 +117,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    setLocalTaskReminderOwner();
+    // Detach this phone from the account while the session is still valid,
+    // so the next user of this device never receives this account's notifications
+    await unregisterPushDevice();
     try {
       await authApi.logout();
     } catch (err) {

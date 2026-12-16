@@ -21,11 +21,12 @@ import { formatCurrency, formatDate } from '../../utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
 import { useMonth } from '../../context/MonthContext';
-import { MonthSelectorBar } from '../../components/common/MonthSelectorBar';
+import { useNotifications } from '../../context/NotificationContext';
 
 export const DashboardScreen = ({ navigation }: any) => {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
+  const { unreadCount } = useNotifications();
   const { activeMonth, monthLabel, isCurrentMonth } = useMonth();
   const [data, setData] = useState<DashboardResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -106,24 +107,34 @@ export const DashboardScreen = ({ navigation }: any) => {
             <Text style={styles.subGreeting}>SaveWise AI • Financial Intelligence</Text>
           </View>
           <TouchableOpacity
+            style={styles.bellBtn}
+            onPress={() => navigation.navigate('Notifications')}
+            activeOpacity={0.7}
+            accessibilityLabel={`Notifications, ${unreadCount} unread`}
+          >
+            <Ionicons name="notifications-outline" size={21} color={Colors.purple.primary} />
+            {unreadCount > 0 && (
+              <View style={styles.bellBadge}>
+                <Text style={styles.bellBadgeText}>{unreadCount > 99 ? '99+' : unreadCount}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
+          <TouchableOpacity
             style={styles.profileBtn}
             onPress={() => navigation.navigate('ProfileSettings')}
             activeOpacity={0.7}
           >
             <View style={styles.avatarBorder}>
-              <Ionicons name="person" size={18} color={Colors.purple.light} />
+              <Ionicons name="person" size={20} color={Colors.purple.light} />
             </View>
           </TouchableOpacity>
         </View>
-
-        {/* ACTIVE MONTH SELECTOR */}
-        <MonthSelectorBar style={{ marginBottom: 14 }} />
 
         {/* Smart Alerts Banner (If Any) */}
         {data?.alerts && data.alerts.length > 0 && (
           <View style={styles.alertBanner}>
             <View style={styles.alertIconBox}>
-              <Ionicons name="notifications" size={16} color={Colors.statusNearLimit} />
+              <Ionicons name="notifications" size={18} color={Colors.statusNearLimit} />
             </View>
             <Text style={styles.alertText} numberOfLines={2}>
               {data.alerts[0]}
@@ -231,7 +242,7 @@ export const DashboardScreen = ({ navigation }: any) => {
             activeOpacity={0.7}
           >
             <View style={[styles.quickIconCircle, { backgroundColor: Colors.green.muted }]}>
-              <Ionicons name="add" size={18} color={Colors.green.light} />
+              <Ionicons name="add" size={22} color={Colors.green.light} />
             </View>
             <Text style={styles.quickActionText}>Add Expense</Text>
           </TouchableOpacity>
@@ -242,7 +253,7 @@ export const DashboardScreen = ({ navigation }: any) => {
             activeOpacity={0.7}
           >
             <View style={[styles.quickIconCircle, { backgroundColor: Colors.purple.muted }]}>
-              <Ionicons name="pie-chart-outline" size={16} color={Colors.purple.light} />
+              <Ionicons name="pie-chart-outline" size={20} color={Colors.purple.light} />
             </View>
             <Text style={styles.quickActionText}>Budgets</Text>
           </TouchableOpacity>
@@ -253,7 +264,7 @@ export const DashboardScreen = ({ navigation }: any) => {
             activeOpacity={0.7}
           >
             <View style={[styles.quickIconCircle, { backgroundColor: Colors.blue.muted }]}>
-              <Ionicons name="flag-outline" size={16} color={Colors.blue.light} />
+              <Ionicons name="flag-outline" size={20} color={Colors.blue.light} />
             </View>
             <Text style={styles.quickActionText}>Goals</Text>
           </TouchableOpacity>
@@ -263,8 +274,8 @@ export const DashboardScreen = ({ navigation }: any) => {
             onPress={() => navigation.navigate('Reports')}
             activeOpacity={0.7}
           >
-            <View style={[styles.quickIconCircle, { backgroundColor: 'rgba(255, 255, 255, 0.08)' }]}>
-              <Ionicons name="analytics-outline" size={16} color={Colors.textSecondary} />
+            <View style={[styles.quickIconCircle, { backgroundColor: '#F1F5F9' }]}>
+              <Ionicons name="analytics-outline" size={20} color={Colors.textSecondary} />
             </View>
             <Text style={styles.quickActionText}>Reports</Text>
           </TouchableOpacity>
@@ -278,12 +289,12 @@ export const DashboardScreen = ({ navigation }: any) => {
           <Card variant="blue" style={styles.aiSpotlightCard}>
             <View style={styles.aiSpotlightHeader}>
               <View style={styles.aiBadge}>
-                <Ionicons name="sparkles" size={15} color={Colors.purple.light} />
+                <Ionicons name="sparkles" size={18} color={Colors.purple.light} />
                 <Text style={styles.aiBadgeText}>AI FINANCIAL COACH</Text>
               </View>
               <Ionicons
                 name="chevron-forward"
-                size={18}
+                size={20}
                 color={Colors.purple.light}
               />
             </View>
@@ -295,6 +306,47 @@ export const DashboardScreen = ({ navigation }: any) => {
 
             <View style={styles.aiSpotlightFooter}>
               <Text style={styles.aiCtaText}>View Full Coaching & Insights →</Text>
+            </View>
+          </Card>
+        </TouchableOpacity>
+
+        {/* MARKET PRICE & COMMODITIES MONITORING CARD */}
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => navigation.navigate('MarketMonitoring')}
+        >
+          <Card variant="purple" style={styles.marketSpotlightCard}>
+            <View style={styles.marketHeaderRow}>
+              <View style={styles.marketBadge}>
+                <Ionicons name="trending-up" size={18} color={Colors.purple.primary} />
+                <Text style={styles.marketBadgeText}>MARKET & COMMODITIES ALERTS</Text>
+              </View>
+              <View style={styles.marketTag}>
+                <Text style={styles.marketTagText}>LIVE</Text>
+              </View>
+            </View>
+
+            <Text style={styles.marketSubhead}>
+              Real-time Gold & Silver tracking via Gold API, plus Stocks via Twelve Data with daily 700-credit limit safety enforcement.
+            </Text>
+
+            <View style={styles.marketAssetRow}>
+              <View style={styles.marketAssetPill}>
+                <Text style={styles.marketAssetLabel}>Gold (XAU)</Text>
+                <Text style={styles.marketAssetValue}>Spot Rate</Text>
+              </View>
+              <View style={styles.marketAssetPill}>
+                <Text style={styles.marketAssetLabel}>Silver (XAG)</Text>
+                <Text style={styles.marketAssetValue}>Spot Rate</Text>
+              </View>
+              <View style={styles.marketAssetPill}>
+                <Text style={styles.marketAssetLabel}>Twelve Data</Text>
+                <Text style={styles.marketAssetValue}>700 Cap/Day</Text>
+              </View>
+            </View>
+
+            <View style={styles.marketCardFooter}>
+              <Text style={styles.marketCtaText}>Monitor Prices & Configure Alerts →</Text>
             </View>
           </Card>
         </TouchableOpacity>
@@ -327,7 +379,7 @@ export const DashboardScreen = ({ navigation }: any) => {
             <View style={styles.categoryGrid}>
               {data.categoryBreakdown.slice(0, 4).map((c) => (
                 <View key={c.category} style={styles.categoryCard}>
-                  <CategoryIcon category={c.category} size={14} />
+                  <CategoryIcon category={c.category} size={18} />
                   <View style={styles.categoryInfo}>
                     <Text style={styles.categoryName} numberOfLines={1}>
                       {c.category}
@@ -349,14 +401,14 @@ export const DashboardScreen = ({ navigation }: any) => {
             >
               <View style={styles.analysisCtaLeft}>
                 <View style={styles.analysisCtaIcon}>
-                  <Ionicons name="stats-chart" size={14} color={Colors.purple.light} />
+                  <Ionicons name="stats-chart" size={18} color={Colors.purple.light} />
                 </View>
                 <View style={styles.analysisCtaTextCol}>
                   <Text style={styles.analysisCtaTitle}>Monthly Financial Analysis</Text>
                   <Text style={styles.analysisCtaSub}>MoM comparisons, daily trends & AI diagnosis</Text>
                 </View>
               </View>
-              <Ionicons name="chevron-forward" size={16} color={Colors.purple.light} />
+              <Ionicons name="chevron-forward" size={18} color={Colors.purple.light} />
             </TouchableOpacity>
           </Card>
         ) : null}
@@ -380,7 +432,7 @@ export const DashboardScreen = ({ navigation }: any) => {
         {data?.recentTransactions && data.recentTransactions.length > 0 ? (
           data.recentTransactions.map((tx) => (
             <Card key={tx._id} style={styles.transactionCard}>
-              <CategoryIcon category={tx.category} size={16} />
+              <CategoryIcon category={tx.category} size={20} />
               <View style={styles.transactionInfo}>
                 <Text style={styles.transactionDesc} numberOfLines={1}>
                   {tx.description}
@@ -448,13 +500,13 @@ const styles = StyleSheet.create({
     flex: 1
   },
   greeting: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.3
   },
   subGreeting: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textMuted,
     marginTop: 2,
     fontWeight: '500'
@@ -462,46 +514,76 @@ const styles = StyleSheet.create({
   profileBtn: {
     padding: 2
   },
+  bellBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.surface,
+    borderWidth: 1.5,
+    borderColor: Colors.purple.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10
+  },
+  bellBadge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 19,
+    height: 19,
+    borderRadius: 10,
+    paddingHorizontal: 4,
+    backgroundColor: '#DC2626',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: Colors.background
+  },
+  bellBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '800'
+  },
   avatarBorder: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: Colors.purple.muted,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: Colors.purple.border
   },
   alertBanner: {
     backgroundColor: 'rgba(245, 158, 11, 0.1)',
     borderWidth: 1,
     borderColor: 'rgba(245, 158, 11, 0.25)',
-    borderRadius: 14,
-    padding: 12,
+    borderRadius: 16,
+    padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    marginBottom: 14
+    gap: 12,
+    marginBottom: 16
   },
   alertIconBox: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: 'rgba(245, 158, 11, 0.2)',
     alignItems: 'center',
     justifyContent: 'center'
   },
   alertText: {
     color: Colors.textPrimary,
-    fontSize: 12,
+    fontSize: 13.5,
     fontWeight: '500',
     flex: 1,
-    lineHeight: 17
+    lineHeight: 20
   },
   heroCard: {
-    padding: 20,
-    marginBottom: 14,
-    borderRadius: 22
+    padding: 22,
+    marginBottom: 16,
+    borderRadius: 24
   },
   heroHeader: {
     flexDirection: 'row',
@@ -511,25 +593,25 @@ const styles = StyleSheet.create({
   heroTagRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6
+    gap: 8
   },
   heroDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
     backgroundColor: Colors.green.light
   },
   heroTag: {
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 12.5,
+    fontWeight: '800',
     letterSpacing: 0.8,
     color: Colors.textSecondary
   },
   statusPill: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    borderWidth: 1
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 10,
+    borderWidth: 1.2
   },
   statusPillSafe: {
     backgroundColor: Colors.green.muted,
@@ -544,8 +626,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(239, 68, 68, 0.4)'
   },
   statusPillText: {
-    fontSize: 10,
-    fontWeight: '700'
+    fontSize: 11.5,
+    fontWeight: '800'
   },
   statusPillTextSafe: {
     color: Colors.green.light
@@ -557,19 +639,19 @@ const styles = StyleSheet.create({
     color: Colors.statusOverBudget
   },
   heroAmount: {
-    fontSize: 36,
+    fontSize: 38,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5,
-    marginTop: 8
+    marginTop: 10
   },
   heroAmountNegative: {
     color: Colors.statusOverBudget
   },
   heroSubtitle: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textMuted,
-    marginTop: 2
+    marginTop: 3
   },
   progressContainer: {
     marginVertical: 14
@@ -580,12 +662,12 @@ const styles = StyleSheet.create({
     marginBottom: 6
   },
   progressLabel: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textSecondary,
-    fontWeight: '500'
+    fontWeight: '600'
   },
   progressValue: {
-    fontSize: 12,
+    fontSize: 14,
     color: Colors.textPrimary,
     fontWeight: '700'
   },
@@ -593,56 +675,61 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
-    paddingTop: 12,
-    marginTop: 4
+    borderTopColor: '#E2E8F0',
+    paddingTop: 14,
+    marginTop: 6
   },
   metricItem: {
     width: '50%',
-    paddingVertical: 5
+    paddingVertical: 6
   },
   metricLabel: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted
   },
   metricValue: {
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: '700',
     color: Colors.textPrimary,
-    marginTop: 2
+    marginTop: 3
   },
   quickActionRow: {
     flexDirection: 'row',
-    gap: 8,
-    marginBottom: 14
+    gap: 10,
+    marginBottom: 16
   },
   quickActionCard: {
     flex: 1,
-    backgroundColor: Colors.surface,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: Colors.surfaceBorder,
-    borderRadius: 14,
-    paddingVertical: 12,
+    borderColor: '#E2E8F0',
+    borderRadius: 16,
+    paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6
+    gap: 8,
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2
   },
   quickIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center'
   },
   quickActionText: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textSecondary,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   aiSpotlightCard: {
-    padding: 16,
-    marginBottom: 14,
-    borderRadius: 18
+    padding: 18,
+    marginBottom: 16,
+    borderRadius: 20
   },
   aiSpotlightHeader: {
     flexDirection: 'row',
@@ -653,166 +740,243 @@ const styles = StyleSheet.create({
   aiBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6
+    gap: 8
   },
   aiBadgeText: {
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 12.5,
+    fontWeight: '800',
     color: Colors.purple.light,
     letterSpacing: 0.6
   },
   aiSpotlightQuote: {
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 15,
+    lineHeight: 22,
     color: Colors.textPrimary,
     fontWeight: '400'
   },
   aiSpotlightFooter: {
-    marginTop: 10,
-    paddingTop: 8,
+    marginTop: 12,
+    paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: 'rgba(139, 92, 246, 0.15)'
   },
   aiCtaText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.purple.light,
+    fontWeight: '700'
+  },
+  marketSpotlightCard: {
+    padding: 18,
+    marginBottom: 16,
+    borderRadius: 20,
+    backgroundColor: '#FAF5FF',
+    borderColor: '#E9D5FF'
+  },
+  marketHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8
+  },
+  marketBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8
+  },
+  marketBadgeText: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: Colors.purple.primary,
+    letterSpacing: 0.6
+  },
+  marketTag: {
+    backgroundColor: '#DCFCE7',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 8
+  },
+  marketTagText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#15803D'
+  },
+  marketSubhead: {
+    fontSize: 13.5,
+    color: '#475569',
+    lineHeight: 20,
+    marginBottom: 12
+  },
+  marketAssetRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 12
+  },
+  marketAssetPill: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderWidth: 1.2,
+    borderColor: '#E9D5FF',
+    alignItems: 'center'
+  },
+  marketAssetLabel: {
+    fontSize: 11.5,
+    color: '#64748B',
     fontWeight: '600'
   },
+  marketAssetValue: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: Colors.purple.primary,
+    marginTop: 3
+  },
+  marketCardFooter: {
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(124, 58, 237, 0.15)'
+  },
+  marketCtaText: {
+    fontSize: 13.5,
+    color: Colors.purple.primary,
+    fontWeight: '700'
+  },
   chartCard: {
-    padding: 18,
-    marginBottom: 14,
-    borderRadius: 20
+    padding: 20,
+    marginBottom: 16,
+    borderRadius: 22
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginVertical: 10
+    marginVertical: 12
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   topCatChip: {
     backgroundColor: Colors.green.muted,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8
   },
   topCatText: {
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.green.light,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   donutContainer: {
-    marginVertical: 10
+    marginVertical: 12
   },
   categoryGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 12
+    gap: 10,
+    marginTop: 14
   },
   categoryCard: {
     width: '48.5%',
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surfaceElevated,
-    borderRadius: 12,
-    padding: 8,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 14,
+    padding: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)'
+    borderColor: '#E2E8F0'
   },
   categoryInfo: {
-    marginLeft: 8,
+    marginLeft: 10,
     flex: 1
   },
   categoryName: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13.5,
+    fontWeight: '700',
     color: Colors.textPrimary
   },
   categoryAmount: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
     marginTop: 2
   },
   categoryPercentage: {
     color: Colors.purple.light,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   recentMonthSub: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.purple.light,
     fontWeight: '600',
-    marginTop: 1
+    marginTop: 2
   },
   seeAllText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.purple.light,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   transactionCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    marginVertical: 3,
-    borderRadius: 14
+    padding: 14,
+    marginVertical: 4,
+    borderRadius: 16
   },
   transactionInfo: {
     flex: 1,
-    marginLeft: 10
+    marginLeft: 12
   },
   transactionDesc: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
+    fontWeight: '700',
     color: Colors.textPrimary
   },
   transactionDate: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
-    marginTop: 2
+    marginTop: 3
   },
   transactionAmount: {
-    fontSize: 14,
+    fontSize: 15.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   emptyTransactionCard: {
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    marginVertical: 6,
-    borderRadius: 16
+    padding: 26,
+    marginVertical: 8,
+    borderRadius: 18
   },
   emptyCardText: {
-    fontSize: 13,
+    fontSize: 14.5,
     color: Colors.textMuted,
-    marginTop: 8
+    marginTop: 10
   },
   emptyCardBtn: {
-    marginTop: 8,
+    marginTop: 10,
     backgroundColor: Colors.purple.muted,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 12
   },
   emptyCardBtnText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.purple.light,
-    fontWeight: '600'
+    fontWeight: '700'
   },
   analysisHeaderLink: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13.5,
+    fontWeight: '700',
     color: Colors.purple.light
   },
   analysisCtaBanner: {
-    marginTop: 14,
-    paddingTop: 12,
+    marginTop: 16,
+    paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+    borderTopColor: '#E2E8F0',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
@@ -820,13 +984,13 @@ const styles = StyleSheet.create({
   analysisCtaLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     flex: 1
   },
   analysisCtaIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
+    width: 34,
+    height: 34,
+    borderRadius: 10,
     backgroundColor: Colors.purple.muted,
     alignItems: 'center',
     justifyContent: 'center'
@@ -835,13 +999,13 @@ const styles = StyleSheet.create({
     flex: 1
   },
   analysisCtaTitle: {
-    fontSize: 12,
+    fontSize: 13.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   analysisCtaSub: {
-    fontSize: 10,
+    fontSize: 12,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   }
 });

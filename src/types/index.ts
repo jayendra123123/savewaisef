@@ -126,14 +126,44 @@ export interface DashboardResponse {
   };
 }
 
+export interface AICoachSaveOpportunity {
+  category: string;
+  insight: string;
+  suggestedCut?: number;
+  potentialSavings?: number;
+  projectedSavingsTotal?: number;
+}
+
+export interface AICoachGoalItem {
+  goalTitle: string;
+  progressText: string;
+  advice: string;
+}
+
 export interface AICoachData {
   _id?: string;
   summary: string;
-  insights: string[];
+  financialSummary?: {
+    earnedText: string;
+    spentText: string;
+    savedText: string;
+    targetStatusText: string;
+    momChangeText: string;
+  };
+  spendingAnalysis?: {
+    overview: string;
+    topCategoryInsights: string[];
+    unnecessarySpending: string[];
+  };
   warnings: string[];
+  saveMoreOpportunities?: AICoachSaveOpportunity[];
+  goalProgress?: AICoachGoalItem[];
+  actionPlan?: string[];
+  insights: string[];
   recommendations: string[];
   goalAdvice: string[];
   disclaimer: string;
+  rawMetricsSnapshot?: Record<string, any>;
   generatedAt: string;
 }
 
@@ -307,4 +337,243 @@ export interface MonthlyAnalysisData {
   savingsAnalysis: MonthlySavingsAnalysis;
   insightCards: InsightCardItem[];
   aiAnalysis: MonthlyAiAnalysis;
+}
+
+export type AssetType = 'STOCK' | 'GOLD' | 'SILVER';
+export type AlertCondition = 'ABOVE' | 'BELOW';
+export type AlertStatus = 'ACTIVE' | 'TRIGGERED' | 'DISABLED';
+export type AlertIntention = 'BUY_ON_FALL' | 'MONITOR_GROWTH' | 'PRICE_THRESHOLD';
+
+export interface MetalAiAnalysis {
+  trend: 'BULLISH' | 'BEARISH' | 'NEUTRAL';
+  summary: string;
+  explanation: string;
+  recommendation: string;
+  educationalTakeaway: string;
+  disclaimer: string;
+  analyzedAt: string;
+}
+
+export interface MetalMarketAnalysisResponse {
+  price: MarketPriceItem;
+  aiAnalysis: MetalAiAnalysis;
+}
+
+export interface PriceAlertItem {
+  _id: string;
+  userId: string;
+  assetType: AssetType;
+  symbol: string;
+  assetName: string;
+  targetPrice: number;
+  currency: string;
+  condition: AlertCondition;
+  intention?: AlertIntention;
+  initialPrice: number;
+  currentPrice: number | null;
+  status: AlertStatus;
+  triggeredAt: string | null;
+  triggeredPrice: number | null;
+  notificationMessage: string | null;
+  isRead: boolean;
+  notificationSent?: boolean;
+  notificationSentAt?: string | null;
+  notes?: string | null;
+  aiAnalysis?: MetalAiAnalysis | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MarketPriceItem {
+  symbol: string;
+  assetType: AssetType;
+  name: string;
+  price: number;
+  priceGram24k?: number;
+  priceGram22k?: number;
+  change: number;
+  percentChange: number;
+  high: number;
+  low: number;
+  currency: string;
+  source: 'TWELVE_DATA' | 'GOLD_API' | 'FALLBACK';
+  updatedAt: string;
+}
+
+export interface TwelveDataStockItem {
+  symbol: string;
+  name: string;
+  currency: string;
+  exchange: string;
+  mic_code?: string;
+  country: string;
+  type: string;
+}
+
+export interface StockListResponse {
+  stocks: TwelveDataStockItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  availableExchanges: string[];
+}
+
+export interface TwelveDataUsageMetrics {
+  utcDate: string;
+  creditsUsed: number;
+  remainingCredits: number;
+  limit: number;
+  isLimitReached: boolean;
+  blockedRequests: number;
+  lastRequestAt: string | null;
+  lastError: string | null;
+  displayText: string;
+}
+
+export type TodoPriority = 'LOW' | 'MEDIUM' | 'HIGH';
+export type DueTimeSlot = 'MORNING' | 'EVENING' | 'NIGHT';
+
+export interface TodoRemindersSent {
+  dueSlot: boolean;
+  dayBefore: boolean;
+  dueEvening: boolean;
+}
+
+export interface TodoItem {
+  _id: string;
+  userId: string;
+  title: string;
+  description: string;
+  category?: string;
+  sheetDate?: string | null;
+  repeatRuleId?: string | null;
+  isCompleted: boolean;
+  priority: TodoPriority;
+  dueDate: string | null;
+  dueTimeSlot?: DueTimeSlot;
+  remindersSent?: TodoRemindersSent;
+  completedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateTodoDto {
+  title: string;
+  description?: string;
+  category?: string;
+  sheetDate?: string | null;
+  isCompleted?: boolean;
+  priority?: TodoPriority;
+  dueDate?: string | null;
+  dueTimeSlot?: DueTimeSlot;
+}
+
+export interface UpdateTodoDto {
+  title?: string;
+  description?: string | null;
+  category?: string;
+  sheetDate?: string | null;
+  priority?: TodoPriority;
+  dueTimeSlot?: DueTimeSlot;
+  isCompleted?: boolean;
+  dueDate?: string | null;
+}
+
+export interface DailySheetDetails {
+  title: string;
+  notes: string;
+  showRepeats: boolean;
+}
+
+export interface DailySheet extends DailySheetDetails {
+  date: string;
+  today: string;
+  customized: boolean;
+  tasks: TodoItem[];
+}
+
+export interface TaskReminderSchedule {
+  enabled: boolean;
+  timezone: string;
+  reminders: {
+    id: string;
+    todoId: string;
+    sheetDate: string;
+    at: string;
+    kind: 'due' | 'before' | 'evening';
+  }[];
+}
+
+export type DailyRepeatDetails = Pick<CreateTodoDto, 'title' | 'description' | 'category' | 'priority' | 'dueTimeSlot'>;
+
+// ---------------------------------------------------------------------------
+// Push notifications
+// ---------------------------------------------------------------------------
+
+export type NotificationType = 'PRICE_ALERT' | 'TODO_REMINDER' | 'BUDGET_ALERT' | 'SYSTEM';
+export type NotificationDeliveryStatus = 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'NO_DEVICES' | 'SKIPPED';
+
+export interface AppNotification {
+  _id: string;
+  userId: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  data: Record<string, any> & { screen?: string };
+  isRead: boolean;
+  readAt: string | null;
+  delivery: { status: NotificationDeliveryStatus; sentAt: string | null };
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NotificationListResponse {
+  items: AppNotification[];
+  unreadCount: number;
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasMore: boolean;
+  };
+}
+
+export interface PhoneAlert {
+  id: string;
+  type: Exclude<NotificationType, 'TODO_REMINDER'>;
+  title: string;
+  screen: string;
+  createdAt: string;
+}
+
+export interface NotificationPreferences {
+  _id: string;
+  userId: string;
+  pushEnabled: boolean;
+  priceAlerts: boolean;
+  todoReminders: boolean;
+  budgetAlerts: boolean;
+  systemNotifications: boolean;
+  timezone: string;
+  updatedAt: string;
+}
+
+export type NotificationPreferencesUpdate = Partial<
+  Pick<
+    NotificationPreferences,
+    'pushEnabled' | 'priceAlerts' | 'todoReminders' | 'budgetAlerts' | 'systemNotifications' | 'timezone'
+  >
+>;
+
+export interface RegisteredDevice {
+  _id: string;
+  deviceId: string;
+  platform: 'ios' | 'android' | 'web';
+  deviceName?: string | null;
+  appVersion?: string | null;
+  isActive: boolean;
+  lastSeenAt: string;
+  lastError?: string | null;
 }

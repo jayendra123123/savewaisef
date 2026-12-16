@@ -1,25 +1,32 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 export const CLOUD_BACKEND_URL = 'https://savewise-ai.onrender.com/api';
 
 // Automatically detect remote backend or local Wi-Fi host for Expo Go on physical phones
 const getBaseUrl = (): string => {
-  if (process.env.EXPO_PUBLIC_API_URL && process.env.EXPO_PUBLIC_API_URL.trim()) {
-    return process.env.EXPO_PUBLIC_API_URL.trim();
-  }
-
   const hostUri =
     Constants.expoConfig?.hostUri ||
     (Constants as any).manifest?.debuggerHost ||
     (Constants as any).manifest2?.extra?.expoClient?.hostUri;
 
-  if (hostUri) {
-    const ip = hostUri.split(':')[0];
-    if (ip && ip !== 'localhost' && ip !== '127.0.0.1') {
-      return `http://${ip}:5000/api`;
+  const metroIp = hostUri ? hostUri.split(':')[0] : null;
+  const envUrl: string | undefined = process.env.EXPO_PUBLIC_API_URL?.trim();
+
+  // If envUrl is set, ensure mobile devices don't mistakenly target their own loopback
+  if (envUrl) {
+    const loopback = /^(https?:\/\/)(localhost|127\.0\.0\.1)(?=[:/]|$)/i;
+    if (Platform.OS !== 'web' && loopback.test(envUrl) &&
+      metroIp && !['localhost', '127.0.0.1'].includes(metroIp)) {
+      return envUrl.replace(loopback, (_match, protocol) => `${protocol}${metroIp}`);
     }
+    return envUrl;
+  }
+
+  if (metroIp && metroIp !== 'localhost' && metroIp !== '127.0.0.1') {
+    return `http://${metroIp}:5000/api`;
   }
 
   // Standalone APK and default worldwide production URL

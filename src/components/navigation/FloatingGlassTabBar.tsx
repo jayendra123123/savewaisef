@@ -28,35 +28,35 @@ const TAB_CONFIG: Record<string, RouteMeta> = {
     activeIcon: 'home',
     inactiveIcon: 'home-outline',
     activeColor: Colors.green.primary,
-    glowColor: 'rgba(16, 185, 129, 0.16)'
+    glowColor: 'rgba(5, 150, 105, 0.12)'
   },
   Expenses: {
     label: 'Expenses',
     activeIcon: 'receipt',
     inactiveIcon: 'receipt-outline',
     activeColor: Colors.blue.primary,
-    glowColor: 'rgba(59, 130, 246, 0.16)'
+    glowColor: 'rgba(37, 99, 235, 0.12)'
   },
   Budget: {
     label: 'Budget',
     activeIcon: 'pie-chart',
     inactiveIcon: 'pie-chart-outline',
     activeColor: Colors.purple.primary,
-    glowColor: 'rgba(139, 92, 246, 0.25)'
+    glowColor: 'rgba(124, 58, 237, 0.14)'
   },
   Goals: {
     label: 'Goals',
     activeIcon: 'flag',
     inactiveIcon: 'flag-outline',
     activeColor: Colors.green.primary,
-    glowColor: 'rgba(16, 185, 129, 0.16)'
+    glowColor: 'rgba(5, 150, 105, 0.12)'
   },
   AICoach: {
     label: 'AI Coach',
     activeIcon: 'sparkles',
     inactiveIcon: 'sparkles-outline',
-    activeColor: '#C084FC',
-    glowColor: 'rgba(168, 85, 247, 0.24)',
+    activeColor: Colors.purple.primary,
+    glowColor: 'rgba(124, 58, 237, 0.14)',
     isAi: true
   }
 };
@@ -145,7 +145,7 @@ const FloatingTabItem: React.FC<TabItemProps> = ({
         <View style={styles.iconContainer}>
           <Ionicons
             name={isFocused ? config.activeIcon : config.inactiveIcon}
-            size={20}
+            size={23}
             color={isFocused ? config.activeColor : '#64748B'}
           />
           {config.isAi && (
@@ -164,7 +164,7 @@ const FloatingTabItem: React.FC<TabItemProps> = ({
             styles.tabLabel,
             {
               color: isFocused ? config.activeColor : '#64748B',
-              fontWeight: isFocused ? '700' : '500'
+              fontWeight: isFocused ? '700' : '600'
             }
           ]}
         >
@@ -232,8 +232,8 @@ const ElevatedBudgetTabItem: React.FC<TabItemProps> = ({
         >
           <Ionicons
             name={isFocused ? config.activeIcon : config.inactiveIcon}
-            size={22}
-            color={isFocused ? '#FFFFFF' : '#E9D5FF'}
+            size={25}
+            color={isFocused ? '#FFFFFF' : Colors.purple.primary}
           />
         </View>
 
@@ -243,7 +243,7 @@ const ElevatedBudgetTabItem: React.FC<TabItemProps> = ({
           style={[
             styles.centerLabel,
             {
-              color: isFocused ? Colors.purple.light : '#94A3B8',
+              color: isFocused ? Colors.purple.primary : '#64748B',
               fontWeight: isFocused ? '700' : '600'
             }
           ]}
@@ -283,7 +283,19 @@ export const FloatingGlassTabBar: React.FC<BottomTabBarProps> = ({
   const bottomPosition = Math.max(insets.bottom, Platform.OS === 'android' ? 12 : 16) + 4;
 
   return (
-    <View style={[styles.floatingWrapper, { bottom: bottomPosition }]}>
+    <View style={[styles.floatingWrapper, { bottom: bottomPosition }]} pointerEvents="box-none">
+      {/* Floating Pencil Button for To-Do List directly above AI Coach */}
+      <TouchableOpacity
+        style={styles.todoFab}
+        onPress={() => navigation.navigate('TodoList')}
+        activeOpacity={0.82}
+        accessibilityRole="button"
+        accessibilityLabel="Open To-Do List"
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      >
+        <Ionicons name="pencil" size={24} color="#FFFFFF" />
+      </TouchableOpacity>
+
       <View style={styles.floatingContainer}>
         {/* Ambient Top Glass Reflection Highlight */}
         <View style={styles.glassReflection} pointerEvents="none" />
@@ -357,23 +369,42 @@ const styles = StyleSheet.create({
     elevation: 20,
     overflow: 'visible'
   },
+  todoFab: {
+    position: 'absolute',
+    right: 14,
+    top: -62,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: Colors.purple.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: Colors.purple.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.4,
+    shadowRadius: 12,
+    elevation: 10,
+    borderWidth: 2.5,
+    borderColor: '#FFFFFF',
+    zIndex: 110
+  },
   floatingContainer: {
     width: '100%',
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: 'rgba(12, 17, 30, 0.92)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    paddingHorizontal: 4,
+    paddingHorizontal: 6,
     // Soft ambient shadow
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.45,
+    shadowColor: '#475569',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
     shadowRadius: 18,
-    elevation: 20,
+    elevation: 12,
     position: 'relative',
     overflow: 'visible'
   },
@@ -382,13 +413,13 @@ const styles = StyleSheet.create({
     top: 0,
     left: 28,
     right: 28,
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.20)',
+    height: 1.5,
+    backgroundColor: 'rgba(255, 255, 255, 0.8)',
     borderRadius: 1
   },
   tabButton: {
     flex: 1,
-    height: 64,
+    height: 70,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
@@ -396,15 +427,16 @@ const styles = StyleSheet.create({
   },
   activePill: {
     position: 'absolute',
-    top: 8,
-    bottom: 8,
+    top: 7,
+    bottom: 7,
     left: 2,
     right: 2,
-    borderRadius: 24,
-    borderWidth: 1
+    borderRadius: 26,
+    borderWidth: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.02)'
   },
   aiActivePill: {
-    borderColor: 'rgba(192, 132, 252, 0.45)',
+    borderColor: 'rgba(124, 58, 237, 0.25)',
     borderWidth: 1.2
   },
   tabContent: {
@@ -415,7 +447,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 2
+    marginBottom: 3
   },
   aiDot: {
     position: 'absolute',
@@ -424,27 +456,27 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: Colors.purple.primary,
     opacity: 0.7
   },
   aiDotActive: {
-    backgroundColor: '#C084FC',
+    backgroundColor: Colors.purple.primary,
     opacity: 1,
-    shadowColor: '#C084FC',
+    shadowColor: Colors.purple.primary,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.8,
     shadowRadius: 4,
     elevation: 4
   },
   tabLabel: {
-    fontSize: 10.5,
-    letterSpacing: 0.15,
-    lineHeight: 14
+    fontSize: 12,
+    letterSpacing: 0.2,
+    lineHeight: 15
   },
   // Center Elevated Budget Tab Styles
   centerTabButton: {
     flex: 1,
-    height: 64,
+    height: 70,
     alignItems: 'center',
     justifyContent: 'flex-start',
     position: 'relative',
@@ -457,35 +489,36 @@ const styles = StyleSheet.create({
     overflow: 'visible'
   },
   centerCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    marginTop: -16, // Protrudes 16px above the top border of the bar
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    marginTop: -18, // Protrudes 18px above the top border of the bar
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
+    borderWidth: 2.5,
     shadowColor: Colors.purple.primary,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.55,
+    shadowOpacity: 0.35,
     shadowRadius: 10,
-    elevation: 16
+    elevation: 10
   },
   centerCircleActive: {
     backgroundColor: Colors.purple.primary,
-    borderColor: 'rgba(255, 255, 255, 0.45)',
-    shadowOpacity: 0.75,
+    borderColor: '#FFFFFF',
+    shadowOpacity: 0.5,
     shadowRadius: 14
   },
   centerCircleInactive: {
-    backgroundColor: '#20163B',
-    borderColor: 'rgba(139, 92, 246, 0.45)',
-    shadowOpacity: 0.35,
+    backgroundColor: '#FAF5FF',
+    borderColor: '#DDD6FE',
+    shadowColor: '#64748B',
+    shadowOpacity: 0.12,
     shadowRadius: 6
   },
   centerLabel: {
-    fontSize: 10.5,
-    letterSpacing: 0.15,
-    lineHeight: 14,
-    marginTop: 5
+    fontSize: 12,
+    letterSpacing: 0.2,
+    lineHeight: 15,
+    marginTop: 4
   }
 });

@@ -17,40 +17,47 @@ import { reportApi } from '../../api/services';
 import { formatCurrency } from '../../utils/formatters';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
+import { useMonth } from '../../context/MonthContext';
+import { MonthSelectorBar } from '../../components/common/MonthSelectorBar';
 
 type PeriodType = 'current_month' | 'prev_month' | 'last_6_months' | 'year';
-
-const PERIODS: { label: string; value: PeriodType }[] = [
-  { label: 'This Month', value: 'current_month' },
-  { label: 'Last Month', value: 'prev_month' },
-  { label: '6 Months', value: 'last_6_months' },
-  { label: 'Full Year', value: 'year' }
-];
 
 export const ReportsScreen = ({ navigation }: any) => {
   const insets = useSafeAreaInsets();
   const { profile } = useAuth();
+  const { activeMonth, monthLabel } = useMonth();
   const currency = profile?.currency || '₹';
 
   const [period, setPeriod] = useState<PeriodType>('current_month');
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  const periodTabs = [
+    { label: monthLabel.split(' ')[0], value: 'current_month' as PeriodType },
+    { label: 'Prior Month', value: 'prev_month' as PeriodType },
+    { label: '6 Months', value: 'last_6_months' as PeriodType },
+    { label: 'Full Year', value: 'year' as PeriodType }
+  ];
+
   const fetchReport = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await reportApi.getReport(period);
+      const res = await reportApi.getReport(period, activeMonth);
       setData(res);
     } catch (err) {
       console.warn('Failed to load report:', err);
     } finally {
       setLoading(false);
     }
-  }, [period]);
+  }, [period, activeMonth]);
 
   useEffect(() => {
     fetchReport();
-  }, [fetchReport]);
+    const unsubscribe = navigation.addListener('focus', () => {
+      fetchReport();
+    });
+    return unsubscribe;
+  }, [navigation, fetchReport]);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + (Platform.OS === 'android' ? 14 : 8) }]}>
@@ -61,7 +68,7 @@ export const ReportsScreen = ({ navigation }: any) => {
           onPress={() => navigation.goBack()}
           activeOpacity={0.8}
         >
-          <Ionicons name="arrow-back" size={20} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={22} color={Colors.textPrimary} />
         </TouchableOpacity>
         <View>
           <Text style={styles.title}>Financial Reports</Text>
@@ -69,9 +76,12 @@ export const ReportsScreen = ({ navigation }: any) => {
         </View>
       </View>
 
+      {/* Month Selector Bar */}
+      <MonthSelectorBar style={{ marginHorizontal: 20, marginBottom: 12 }} />
+
       {/* Period Filter Tabs */}
       <View style={styles.tabsRow}>
-        {PERIODS.map((p) => {
+        {periodTabs.map((p) => {
           const isActive = period === p.value;
           return (
             <TouchableOpacity
@@ -103,7 +113,7 @@ export const ReportsScreen = ({ navigation }: any) => {
             {/* Income Card (Blue) */}
             <Card style={[styles.metricCard, { borderColor: 'rgba(59, 130, 246, 0.25)' }]}>
               <View style={styles.metricIconBoxBlue}>
-                <Ionicons name="wallet-outline" size={16} color={Colors.blue.primary} />
+                <Ionicons name="wallet-outline" size={18} color={Colors.blue.primary} />
               </View>
               <Text style={styles.metricLabel}>Total Income</Text>
               <Text style={[styles.metricVal, { color: Colors.blueLight }]}>
@@ -114,7 +124,7 @@ export const ReportsScreen = ({ navigation }: any) => {
             {/* Expenses Card (Rose/Orange) */}
             <Card style={[styles.metricCard, { borderColor: 'rgba(239, 68, 68, 0.25)' }]}>
               <View style={styles.metricIconBoxRed}>
-                <Ionicons name="card-outline" size={16} color={Colors.statusOverBudget} />
+                <Ionicons name="card-outline" size={18} color={Colors.statusOverBudget} />
               </View>
               <Text style={styles.metricLabel}>Total Expenses</Text>
               <Text style={styles.metricVal}>
@@ -125,7 +135,7 @@ export const ReportsScreen = ({ navigation }: any) => {
             {/* Total Savings Card (Green) */}
             <Card style={[styles.metricCard, { borderColor: 'rgba(16, 185, 129, 0.25)' }]}>
               <View style={styles.metricIconBoxGreen}>
-                <Ionicons name="trending-up-outline" size={16} color={Colors.green.primary} />
+                <Ionicons name="trending-up-outline" size={18} color={Colors.green.primary} />
               </View>
               <Text style={styles.metricLabel}>Total Savings</Text>
               <Text style={[styles.metricVal, { color: Colors.greenLight }]}>
@@ -136,7 +146,7 @@ export const ReportsScreen = ({ navigation }: any) => {
             {/* Savings Rate Card (Purple) */}
             <Card style={[styles.metricCard, { borderColor: 'rgba(139, 92, 246, 0.25)' }]}>
               <View style={styles.metricIconBoxPurple}>
-                <Ionicons name="speedometer-outline" size={16} color={Colors.purple.primary} />
+                <Ionicons name="speedometer-outline" size={18} color={Colors.purple.primary} />
               </View>
               <Text style={styles.metricLabel}>Savings Rate</Text>
               <Text style={[styles.metricVal, { color: Colors.purpleLight }]}>
@@ -152,7 +162,7 @@ export const ReportsScreen = ({ navigation }: any) => {
                 <Text style={styles.sectionTitle}>Spending Breakdown</Text>
                 <Text style={styles.sectionSubtitle}>Distribution across all categories</Text>
               </View>
-              <Ionicons name="pie-chart-outline" size={20} color={Colors.textMuted} />
+              <Ionicons name="pie-chart-outline" size={22} color={Colors.textMuted} />
             </View>
 
             {data?.categoryBreakdown && data.categoryBreakdown.length > 0 ? (
@@ -160,7 +170,7 @@ export const ReportsScreen = ({ navigation }: any) => {
                 <View key={c.category} style={styles.categoryItem}>
                   <View style={styles.catHeader}>
                     <View style={styles.catNameRow}>
-                      <CategoryIcon category={c.category} size={18} />
+                      <CategoryIcon category={c.category} size={22} />
                       <Text style={styles.catName}>{c.category}</Text>
                     </View>
                     <View style={{ alignItems: 'flex-end' }}>
@@ -170,9 +180,9 @@ export const ReportsScreen = ({ navigation }: any) => {
                   </View>
                   <ProgressBar
                     percentage={c.percentage}
-                    height={6}
+                    height={8}
                     color={Colors.blue.primary}
-                    style={{ marginTop: 8 }}
+                    style={{ marginTop: 10 }}
                   />
                 </View>
               ))
@@ -191,7 +201,7 @@ export const ReportsScreen = ({ navigation }: any) => {
                   <Text style={styles.sectionTitle}>Monthly Comparison</Text>
                   <Text style={styles.sectionSubtitle}>Historical performance over time</Text>
                 </View>
-                <Ionicons name="bar-chart-outline" size={20} color={Colors.textMuted} />
+                <Ionicons name="bar-chart-outline" size={22} color={Colors.textMuted} />
               </View>
 
               {data.monthlyTrends.map((t: any) => (
@@ -224,13 +234,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingBottom: 14,
-    gap: 12
+    paddingBottom: 16,
+    gap: 14
   },
   backBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: Colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -238,42 +248,42 @@ const styles = StyleSheet.create({
     borderColor: Colors.surfaceBorder
   },
   title: {
-    fontSize: 22,
+    fontSize: 25,
     fontWeight: '800',
     color: Colors.textPrimary,
     letterSpacing: -0.5
   },
   subtitle: {
-    fontSize: 11,
+    fontSize: 13.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   tabsRow: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    gap: 8,
-    marginBottom: 12
+    gap: 10,
+    marginBottom: 14
   },
   tabPill: {
     flex: 1,
-    paddingVertical: 9,
-    borderRadius: 12,
-    backgroundColor: Colors.surfaceElevated,
+    paddingVertical: 10,
+    borderRadius: 14,
+    backgroundColor: '#F8FAFC',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.surfaceBorder
   },
   tabPillActive: {
-    backgroundColor: Colors.blueMuted,
+    backgroundColor: Colors.blue.muted,
     borderColor: Colors.blue.border
   },
   tabText: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textSecondary,
     fontWeight: '600'
   },
   tabTextActive: {
-    color: Colors.blueLight,
+    color: Colors.blue.primary,
     fontWeight: '700'
   },
   centerContainer: {
@@ -284,8 +294,8 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: Colors.textSecondary,
-    fontSize: 13,
-    marginTop: 12
+    fontSize: 14.5,
+    marginTop: 14
   },
   scroll: {
     paddingHorizontal: 20,
@@ -294,83 +304,83 @@ const styles = StyleSheet.create({
   metricsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 10,
-    marginBottom: 12
+    gap: 12,
+    marginBottom: 16
   },
   metricCard: {
     width: '48%',
-    padding: 16,
+    padding: 18,
     marginVertical: 0
   },
   metricIconBoxBlue: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: Colors.blueMuted,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: Colors.blue.muted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8
+    marginBottom: 10
   },
   metricIconBoxRed: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: '#FEF2F2',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8
+    marginBottom: 10
   },
   metricIconBoxGreen: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: Colors.primaryMuted,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: Colors.green.muted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8
+    marginBottom: 10
   },
   metricIconBoxPurple: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: Colors.purpleMuted,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: Colors.purple.muted,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8
+    marginBottom: 10
   },
   metricLabel: {
-    fontSize: 11,
-    color: Colors.textMuted,
-    fontWeight: '500'
+    fontSize: 13,
+    color: Colors.textSecondary,
+    fontWeight: '600'
   },
   metricVal: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: '800',
     color: Colors.textPrimary,
-    marginTop: 4
+    marginTop: 5
   },
   sectionCard: {
-    padding: 18,
-    marginBottom: 14
+    padding: 20,
+    marginBottom: 16
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 14
+    marginBottom: 16
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: Colors.textPrimary
   },
   sectionSubtitle: {
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   categoryItem: {
-    marginVertical: 8
+    marginVertical: 10
   },
   catHeader: {
     flexDirection: 'row',
@@ -380,55 +390,55 @@ const styles = StyleSheet.create({
   catNameRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10
+    gap: 12
   },
   catName: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15.5,
+    fontWeight: '700',
     color: Colors.textPrimary
   },
   catAmount: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   catPercent: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: Colors.textMuted,
-    marginTop: 1
+    marginTop: 2
   },
   trendRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: Colors.surfaceBorder
   },
   trendMonth: {
-    fontSize: 13,
+    fontSize: 14.5,
     fontWeight: '700',
     color: Colors.textPrimary
   },
   trendValues: {
     alignItems: 'flex-end',
-    gap: 2
+    gap: 3
   },
   trendExpenses: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.textMuted
   },
   trendSavings: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: Colors.greenLight
   },
   emptyContainer: {
-    paddingVertical: 16,
+    paddingVertical: 20,
     alignItems: 'center'
   },
   emptyText: {
     color: Colors.textMuted,
-    fontSize: 13,
+    fontSize: 14,
     fontStyle: 'italic'
   }
 });

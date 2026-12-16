@@ -88,12 +88,17 @@ const styles = StyleSheet.create({
   },
   card: {
     width: 220,
-    backgroundColor: '#121829',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: Colors.surfaceBorder,
     padding: 14,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    shadowColor: '#64748B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2
   },
   cardHeader: {
     flexDirection: 'row',
@@ -116,6 +121,6 @@ const styles = StyleSheet.create({
   cardMessage: {
     fontSize: 11.5,
     lineHeight: 16,
-    color: '#94A3B8'
+    color: Colors.textSecondary
   }
 });

@@ -4,22 +4,49 @@
     "slug": "savewise-ai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
     "splash": {
-      "backgroundColor": "#0F172A"
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.savewise.app"
+      "bundleIdentifier": "com.savewise.app",
+      "icon": "./assets/icon.png"
     },
     "android": {
-      "package": "com.savewise.app"
+      "package": "com.savewise.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     },
     "extra": {
       "eas": {
         "projectId": "61da3e00-d154-4120-90e7-4ad16d8755dd"
       }
     },
-    "owner": "jayendramalla26"
+    "owner": "jayendramalla26",
+    "plugins": [
+      "expo-asset",
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#7C3AED",
+          "defaultChannel": "general"
+        }
+      ]
+    ]
   }
 }

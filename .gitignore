@@ -18,3 +18,4 @@ web-build/
 # EAS
 .eas/
 *.apk
+google-services.json

@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Colors } from '../theme/colors';
 import { useAuth } from '../context/AuthContext';
+import { useNotifications } from '../context/NotificationContext';
+import { navigationRef } from './navigationRef';
 import { FloatingGlassTabBar } from '../components/navigation/FloatingGlassTabBar';
 
 // Screens
@@ -19,6 +21,10 @@ import { AICoachScreen } from '../screens/ai/AICoachScreen';
 import { ReportsScreen } from '../screens/reports/ReportsScreen';
 import { SavingsHistoryScreen } from '../screens/savings/SavingsHistoryScreen';
 import { ProfileSettingsScreen } from '../screens/settings/ProfileSettingsScreen';
+import { MarketMonitoringScreen } from '../screens/market/MarketMonitoringScreen';
+import { TodoListScreen } from '../screens/todo/TodoListScreen';
+import { NotificationsScreen } from '../screens/notifications/NotificationsScreen';
+import { NotificationSettingsScreen } from '../screens/notifications/NotificationSettingsScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -42,6 +48,7 @@ const MainTabNavigator = () => {
 
 export const RootNavigator = () => {
   const { isAuthenticated, onboardingCompleted, isLoading } = useAuth();
+  const { onNavigationReady } = useNotifications();
 
   if (isLoading) {
     return (
@@ -52,7 +59,7 @@ export const RootNavigator = () => {
   }
 
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef} onReady={onNavigationReady} onStateChange={onNavigationReady}>
       <Stack.Navigator screenOptions={{ headerShown: false, animation: 'fade' }}>
         {!isAuthenticated ? (
           // Auth Stack
@@ -73,6 +80,16 @@ export const RootNavigator = () => {
               name="ProfileSettings"
               component={ProfileSettingsScreen}
             />
+            <Stack.Screen
+              name="MarketMonitoring"
+              component={MarketMonitoringScreen}
+            />
+            <Stack.Screen
+              name="TodoList"
+              component={TodoListScreen}
+            />
+            <Stack.Screen name="Notifications" component={NotificationsScreen} />
+            <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
           </>
         )}
       </Stack.Navigator>

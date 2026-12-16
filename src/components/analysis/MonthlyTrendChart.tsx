@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)'
+    borderColor: Colors.surfaceBorder
   },
   filterBtnActive: {
     backgroundColor: Colors.blue.muted,
@@ -114,10 +114,10 @@ const styles = StyleSheet.create({
   filterText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#64748B'
+    color: Colors.textSecondary
   },
   filterTextActive: {
-    color: Colors.blue.light,
+    color: Colors.blue.primary,
     fontWeight: '700'
   },
   chartWrapper: {
@@ -140,14 +140,14 @@ const styles = StyleSheet.create({
   barAmountText: {
     fontSize: 9.5,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: Colors.textSecondary,
     marginBottom: 4
   },
   barTrack: {
     width: '70%',
     maxWidth: 24,
     height: 100,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: '#F1F5F9',
     borderRadius: 6,
     justifyContent: 'flex-end',
     overflow: 'hidden'
@@ -162,12 +162,12 @@ const styles = StyleSheet.create({
   barFillHighest: {
     backgroundColor: Colors.purple.primary,
     borderWidth: 1,
-    borderColor: Colors.purple.light
+    borderColor: Colors.purple.border
   },
   barLabelText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#64748B',
+    color: Colors.textSecondary,
     marginTop: 6
   }
 });
